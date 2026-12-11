@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mở phong thư và xem thiệp mời đám cưới.">
+  <title>Một Ngày Chung Đôi</title>
+  <script>document.addEventListener("DOMContentLoaded", () => {'use strict';
+
+const invitation = document.getElementById('invitation');
+const fragment = location.hash.startsWith('#thiep=') ? location.hash : '#thiep=1.e30';
+const destination = '/thiep' + fragment;
+invitation.href = destination;
+location.replace(destination);
+});</script>
+</head>
+<body>
+  <main>
+    <p><a href="/thiep#thiep=1.e30" id="invitation">Mở thiệp cưới</a></p>
+  </main>
+</body>
+</html>
+
