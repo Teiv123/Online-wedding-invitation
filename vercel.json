@@ -3,22 +3,6 @@
   "framework": null,
   "outputDirectory": ".",
   "rewrites": [
-    {
-      "source": "/thiep",
-      "destination": "https://mot-ngay-chung-doi-thiep.versatilepatch32.chatgpt.site/"
-    },
-    {
-      "source": "/style.css",
-      "destination": "https://mot-ngay-chung-doi-thiep.versatilepatch32.chatgpt.site/style.css"
-    },
-    {
-      "source": "/card.js",
-      "destination": "https://mot-ngay-chung-doi-thiep.versatilepatch32.chatgpt.site/card.js"
-    },
-    {
-      "source": "/anh/:path*",
-      "destination": "https://mot-ngay-chung-doi-thiep.versatilepatch32.chatgpt.site/anh/:path*"
-    }
+    { "source": "/thiep", "destination": "/thiep/index.html" }
   ]
 }
-
