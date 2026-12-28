@@ -3,6 +3,17 @@
   "framework": null,
   "outputDirectory": ".",
   "rewrites": [
-    { "source": "/thiep", "destination": "/thiep/index.html" }
+    {
+      "source": "/thiep",
+      "destination": "/thiep/index.html"
+    },
+    {
+      "source": "/ren",
+      "destination": "/ren/index.html"
+    },
+    {
+      "source": "/ren-trang",
+      "destination": "/ren-trang/index.html"
+    }
   ]
 }
