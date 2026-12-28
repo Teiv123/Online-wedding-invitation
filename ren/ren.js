@@ -25,7 +25,7 @@ var C = {
     title: 'Chúc phúc online',
     text: 'Nếu chưa thể đến chung vui, bạn có thể gửi lời chúc và mừng cưới tới hai bạn qua mã QR dưới đây. Xin chân thành cảm ơn!',
     cards: [
-      { who: 'CÔ DÂU', name: 'Thu Thảo', bank: '', acc: '', qr: 'qr-codau' },
+      { who: 'CÔ DÂU', name: 'Thu Thảo', bank: 'BIDV · CN Hồng Hà PGD Tam Trinh', acc: '1990609681', qr: 'qr-codau' },
       { who: 'CHÚ RỂ', name: 'Đức Anh', bank: '', acc: '', qr: 'qr-chure' }
     ]
   },
