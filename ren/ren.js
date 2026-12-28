@@ -9,7 +9,7 @@ var C = {
   tlHead: 'NHỮNG NGÀY VUI',
   events: [
     { when: 'THỨ BẢY · 16 · 01 · 2027', title: 'Bữa cơm thân mật', desc: '16 giờ 30 · Tư gia nhà gái<br><small>(Tức ngày 09 tháng 12 năm Bính Ngọ)</small>', icon: 'i-coupes', ill: 'champagne' },
-    { when: 'CHỦ NHẬT · 17 · 01 · 2027', title: 'Lễ Vu Quy', desc: '6 giờ 00 · Tư gia nhà gái<br><small>(Tức ngày 10 tháng 12 năm Bính Ngọ)</small><span class="prog"><span><b>6h05</b>Nhà trai đến nhà gái làm lễ xin dâu</span><span><b>7h35</b>Cô dâu theo chồng về nhà trai</span><span><b>10h30</b>Đoàn đón dâu về đến nhà trai</span><span><b>Sau đó</b>Làm lễ bái đường, nhập phòng, rồi tổ chức tiệc mừng</span></span>', icon: 'i-rings', ill: 'rings' }
+    { when: 'CHỦ NHẬT · 17 · 01 · 2027', title: 'Lễ Vu Quy', desc: '6 giờ 00 · Tư gia nhà gái<br><small>(Tức ngày 10 tháng 12 năm Bính Ngọ)</small><span class="prog"><span><b>6h05</b>Nhà trai đến nhà gái làm lễ xin dâu</span><span><b>7h35</b>Cô dâu theo chồng về nhà trai</span><span><b>10h30</b>Đoàn đón dâu về đến nhà trai</span><span><b>Sau đó</b>Nhập phòng, sau đó tổ chức tiệc mừng</span></span>', icon: 'i-rings', ill: 'rings' }
   ],
   places: [
     { name: 'Tư gia nhà gái', addr: 'SN 10A – 707 Lý Bôn<br>Phường Trần Lãm, tỉnh Hưng Yên<span class="fam">Ông Lê Minh Diên · Bà Trần Thị Lan</span>', map: '707 Lý Bôn, Phường Trần Lãm, Hưng Yên' },   // map: từ khóa tìm trên Google Maps
