@@ -21,6 +21,7 @@ var C = {
   rsvpText: 'Bạn vui lòng xác nhận tham dự giúp gia đình trước ngày 10/01/2027 nhé.',
   zalo: '',                                     // số Zalo nhận phản hồi, ví dụ 0912345678 (để trống nếu chưa có)
   music: '/nhac/wedding.mp3',
+  musicStart: 15,  // bắt đầu nhạc từ giây thứ mấy (bỏ qua đoạn đầu)
   sealY: 52,       // vị trí con dấu theo % chiều cao màn hình (đỉnh chữ V của nắp thư). Khi dùng ảnh phong thư riêng, chỉnh số này cho khớp
   vTopY: 24        // % chiều cao nơi hai cạnh nắp thư chạm mép màn hình (để vẽ ánh sáng chạy dọc mép)
 };
@@ -57,7 +58,19 @@ var C = {
   });
   $('placeList').innerHTML = pl;
 
-  $('swatches').innerHTML = C.swatches.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
+  $('swatches').innerHTML = C.swatches.map(function (c, i) { return '<button type="button" class="sw' + (i === 0 ? ' on' : '') + '" data-c="' + c + '" style="background:' + c + '" aria-label="Màu ' + (i + 1) + '"></button>'; }).join('');
+  (function () {
+    var dance = $('dance');
+    $('swatches').addEventListener('click', function (e) {
+      var b = e.target.closest('.sw'); if (!b) return;
+      document.querySelectorAll('#swatches .sw').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      dance.style.setProperty('--gown', b.dataset.c); dance.style.setProperty('--suit', b.dataset.c);
+    });
+    var a = $('bgm');
+    a.addEventListener('pause', function () { dance.classList.add('still'); });
+    a.addEventListener('play', function () { dance.classList.remove('still'); });
+  })();
 
   /* ----- ảnh thay thế: tự bật khi file tồn tại trong thư mục img/ ----- */
   var base = document.body.getAttribute('data-img') || '/ren/img/', exts = ['png', 'webp', 'jpg'];
@@ -128,6 +141,9 @@ var C = {
     watch();
     if (C.music) {
       audio.src = C.music; audio.volume = .6;
+      var st = C.musicStart || 0;
+      audio.addEventListener('loadedmetadata', function () { if (st && audio.duration > st) audio.currentTime = st; }, { once: true });
+      audio.addEventListener('ended', function () { audio.currentTime = st; audio.play(); });
       audio.play().then(function () { mus.classList.remove('paused'); }).catch(function () { mus.classList.add('paused'); });
       mus.hidden = false;
     }

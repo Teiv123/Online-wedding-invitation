@@ -197,3 +197,27 @@ html.img-envelope .envelope.opening .env-hint,html.img-envelope .envelope.openin
 html.img-envelope .letter{transition:opacity .9s ease 0s}
 html.img-envelope .side{transition:opacity 1.6s ease 1.4s}
 html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env-body{transition-duration:.01s!important;transition-delay:0s!important}
+
+/* ===== cặp đôi khiêu vũ ở phần trang phục ===== */
+.swatches .sw{width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px #00000014,0 3px 8px #5a524a33,inset 0 4px 6px #ffffff88;transition:transform .3s}
+.swatches .sw.on{transform:scale(1.18);box-shadow:inset 0 0 0 1px #00000014,0 0 0 3px #fff,0 0 0 5px #b79a8c,0 4px 10px #5a524a44}
+.dance{width:min(100%,320px);margin:0 auto 18px;text-align:center}
+.dsvg{width:100%;height:auto;display:block;overflow:visible}
+.dance .gown{fill:var(--gown);transition:fill .7s ease}
+.dance .suit{fill:var(--suit);transition:fill .7s ease}
+.dance .suit2{fill:color-mix(in srgb,var(--suit) 84%,#000);transition:fill .7s ease}
+.dance .suit[stroke-width]{fill:none;stroke:var(--suit)}
+.dhint{font-size:.82rem;letter-spacing:.04em;opacity:.7;margin:6px 0 0}
+.dancers,.bob,.skirt,.spark{transform-box:fill-box}
+.dancers{transform-origin:50% 100%}
+.skirt{transform-origin:50% 0}
+.dance.on .dancers{animation:waltz 3.6s ease-in-out infinite}
+.dance.on .bob{animation:bob 1.2s ease-in-out infinite}
+.dance.on .skirt{animation:swish 3.6s ease-in-out infinite}
+.dance.on .spark{animation:tw 2.4s ease-in-out infinite}
+.dance.still *{animation-play-state:paused!important}
+@keyframes waltz{0%,100%{transform:translateX(-12px) rotate(-3deg)}50%{transform:translateX(12px) rotate(3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes swish{0%,100%{transform:skewX(-5deg) scaleX(.97)}50%{transform:skewX(5deg) scaleX(1.06)}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dance.on *{animation:none!important}}
