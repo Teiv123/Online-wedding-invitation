@@ -85,6 +85,7 @@ var C = {
   });
   /* vị trí dấu + đường ánh sáng chạy dọc mép nắp thư */
   document.querySelector('.envelope').style.setProperty('--seal-y', C.sealY + '%');
+  document.querySelector('.envelope').style.setProperty('--vt', C.vTopY + '%');
   var vp = '0,' + C.vTopY + ' 50,' + C.sealY + ' 100,' + C.vTopY;
   $('vedgeLine').setAttribute('points', vp); $('vedgeGlow').setAttribute('points', vp);
   function edgeLen() {
@@ -113,7 +114,7 @@ var C = {
   }, { threshold: .18, rootMargin: '0px 0px -6% 0px' }) : null;
   function watch() { document.querySelectorAll('.rv').forEach(function (el, i) {
     if (!io) { el.classList.add('on'); return; }
-    if (el.closest('.cover')) { setTimeout(function () { el.classList.add('on'); }, 2300 + i * 480); } else io.observe(el);
+    if (el.closest('.cover')) { setTimeout(function () { el.classList.add('on'); }, 1500 + i * 420); } else io.observe(el);
   }); }
 
   /* mở phong thư */
@@ -130,7 +131,7 @@ var C = {
       audio.play().then(function () { mus.classList.remove('paused'); }).catch(function () { mus.classList.add('paused'); });
       mus.hidden = false;
     }
-    setTimeout(function () { env.remove(); }, fast ? 100 : 3800);
+    setTimeout(function () { env.remove(); }, fast ? 100 : 4000);
   }
   env.addEventListener('click', function (e) { open(e.target.id === 'skip'); });
   env.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(false); } });

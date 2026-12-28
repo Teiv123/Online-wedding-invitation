@@ -179,3 +179,21 @@ html.img-frtop .cover{padding-top:clamp(150px,27svh,230px)}
 html.img-frbottom .cover{padding-bottom:clamp(120px,20svh,200px)}
 .fr{left:-8px;right:-8px}
 html.img-envelope .env-hint,html.img-envelope .skip{color:#5d4b3e;text-shadow:0 0 10px #fff,0 0 4px #fffc}
+
+/* ===== mở thư kiểu thật: nắp lật lên, lộ tờ thiệp bên trong (chế độ ảnh) ===== */
+html.img-envelope .envelope{background:none;perspective:1700px;perspective-origin:50% 0;transition:visibility 0s 4s}
+html.img-envelope .envelope.opening{opacity:1;filter:none;visibility:hidden}
+html.img-envelope .env-body{clip-path:polygon(0 var(--vt,24%),50% var(--seal-y,52%),100% var(--vt,24%),100% 100%,0 100%);transition:opacity 1.5s ease 2.1s}
+html.img-envelope .envelope.opening .env-body{opacity:0}
+html.img-envelope .env-flap{display:block;inset:0;height:auto;filter:none;transform-style:preserve-3d;transform-origin:50% 0;transition:transform 2.1s cubic-bezier(.55,0,.25,1) .55s;pointer-events:none}
+html.img-envelope .env-flap-in,html.img-envelope .env-flap-back{position:absolute;inset:0;transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,100% var(--vt,24%),50% var(--seal-y,52%),0 var(--vt,24%))}
+html.img-envelope .env-flap-in{background:var(--img-envelope) center/cover no-repeat}
+html.img-envelope .env-flap-back{transform:rotateX(180deg);background:linear-gradient(180deg,#f7f3ec,#e9e2d6)}
+html.img-envelope .envelope.opening .env-flap{transform:rotateX(180deg)}
+html.img-envelope .envelope.opening .seal{animation:sealPop 1.1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes sealPop{0%{transform:translate(-50%,-50%) scale(1);opacity:1;filter:brightness(1)}30%{transform:translate(-50%,-50%) scale(1.12);opacity:1;filter:brightness(1.18)}100%{transform:translate(-50%,calc(-50% + 3svh)) scale(.9);opacity:0}}
+html.img-envelope .envelope.opening .vedge{opacity:0;transition:opacity .5s}
+html.img-envelope .envelope.opening .env-hint,html.img-envelope .envelope.opening .skip{opacity:0}
+html.img-envelope .letter{transition:opacity .9s ease 0s}
+html.img-envelope .side{transition:opacity 1.6s ease 1.4s}
+html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env-body{transition-duration:.01s!important;transition-delay:0s!important}
