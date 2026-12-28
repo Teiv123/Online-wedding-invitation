@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ren-trang/ren-trang.css">
 </head>
-<body class="locked">
+<body class="locked" data-img="/ren-trang/img/">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -61,7 +61,13 @@
 <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
   <div class="env-body"></div>
   <div class="env-flap"><div class="env-flap-in"></div></div>
+  <svg class="vedge" id="vedge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <polyline class="glow" id="vedgeGlow" pathLength="100" points="0,32 50,50 100,32" fill="none"/>
+    <polyline id="vedgeLine" pathLength="100" points="0,32 50,50 100,32" fill="none"/>
+  </svg>
   <button class="seal" id="seal" type="button" aria-label="Mở thiệp">
+    <img class="seal-img" id="sealImg" alt="" hidden>
+    <i class="seal-glint" aria-hidden="true"></i><i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>
     <svg viewBox="0 0 120 150" class="seal-svg" aria-hidden="true">
       <defs>
         <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe8"/><stop offset=".5" stop-color="#b9b0a4"/><stop offset="1" stop-color="#8d857a"/></linearGradient>
@@ -87,11 +93,16 @@
 
 <!-- ===== TỜ THIỆP ===== -->
 <button class="music" id="music" type="button" aria-label="Bật hoặc tắt nhạc" hidden><span>♫</span></button>
+<div class="paper" aria-hidden="true"><img id="paperImg" alt=""></div>
 <div class="vine vine-l" aria-hidden="true"></div><div class="vine vine-r" aria-hidden="true"></div>
+<div class="side side-l" aria-hidden="true"><img id="sideImgL" alt=""></div><div class="side side-r" aria-hidden="true"><img id="sideImgR" alt=""></div>
+<div class="frame-light" aria-hidden="true"></div>
 
 <main id="letter" class="letter" aria-live="polite">
 
   <section class="s cover">
+    <div class="fr fr-top" aria-hidden="true"><img id="frTopImg" alt=""></div>
+    <div class="fr fr-bottom" aria-hidden="true"><img id="frBottomImg" alt=""></div>
     <p class="kicker rv">THIỆP MỜI ĐÁM CƯỚI</p>
     <svg class="orn rv"><use href="#i-flourish"/></svg>
     <h1 class="names rv"><span id="n1"></span><em>&amp;</em><span id="n2"></span></h1>
@@ -102,7 +113,7 @@
   </section>
 
   <section class="s intro">
-    <svg class="chand rv"><use href="#i-chandelier"/></svg>
+    <span class="slot chand rv" data-ill="chandelier"><svg viewBox="0 0 120 130"><use href="#i-chandelier"/></svg></span>
     <h2 class="script rv">Cùng gia đình<br>hai bên</h2>
     <p class="body rv" id="introText"></p>
     <svg class="orn rv"><use href="#i-flourish"/></svg>
