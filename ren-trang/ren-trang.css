@@ -234,3 +234,6 @@ html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env
 .arch img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 14px 14px}
 
 .dance.vid:not(.multi) .dhint{display:none}
+
+/* nền ngoài khung thiệp (màn hình rộng) cùng tông với giấy thiệp */
+html.img-paper body{background:var(--img-paper) center/cover fixed}

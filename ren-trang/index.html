@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ren-trang/ren-trang.css">
+<link rel="stylesheet" href="/ren/fx.css">
 </head>
 <body class="locked" data-img="/ren-trang/img/">
 
@@ -105,7 +106,7 @@
     <div class="fr fr-bottom" aria-hidden="true"><img id="frBottomImg" alt=""></div>
     <p class="kicker rv">THIỆP MỜI ĐÁM CƯỚI</p>
     <svg class="orn rv"><use href="#i-flourish"/></svg>
-    <h1 class="names rv"><span id="n1"></span><em>&amp;</em><span id="n2"></span></h1>
+    <h1 class="names rv"><span id="n1"></span><em class="heart" aria-label="và"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21S2.2 14.6 2.2 7.8C2.2 4.6 4.6 2.5 7.4 2.5c1.9 0 3.7 1 4.6 2.7.9-1.7 2.7-2.7 4.6-2.7 2.8 0 5.2 2.1 5.2 5.3C21.8 14.6 12 21 12 21z"/></svg></em><span id="n2"></span></h1>
     <p class="kicker rv small">TRÂN TRỌNG BÁO TIN VUI</p>
     <p class="date rv" id="dateBig"></p>
     <p class="guest rv" id="guestLine" hidden></p>
@@ -205,14 +206,29 @@
       <button class="send" type="submit">GỬI PHẢN HỒI</button>
       <p class="status" id="rStatus" role="status"></p>
     </form>
+  </section>
+
+  <section class="s gift" id="giftSec" hidden>
     <svg class="orn rv"><use href="#i-flourish"/></svg>
+    <h2 class="script rv" id="giftTitle">Chúc phúc online</h2>
+    <p class="body rv" id="giftText"></p>
+    <div class="gift-cards" id="giftCards"></div>
+  </section>
+
+  <section class="s closing">
+    <svg class="orn rv"><use href="#i-flourish"/></svg>
+    <p class="script rv closing-s">Rất hân hạnh được đón tiếp!</p>
+    <p class="body rv" id="thanks"></p>
     <p class="with rv">Trân trọng,</p>
     <p class="names2 rv" id="sign"></p>
     <p class="date small rv" id="dateSmall"></p>
   </section>
 
 </main>
+<canvas id="fxc" aria-hidden="true"></canvas>
+<button class="autobtn" id="autoBtn" type="button" aria-label="Tự cuộn xuống" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <audio id="bgm" preload="none"></audio>
 <script src="/ren/ren.js"></script>
+<script src="/ren/fx.js"></script>
 </body>
 </html>

@@ -14,12 +14,22 @@ var C = {
   ],
   places: [
     { name: 'Tư gia nhà gái', addr: 'SN 10A – 707 Lý Bôn<br>Phường Trần Lãm, tỉnh Hưng Yên<span class="fam">Ông Lê Minh Diên · Bà Trần Thị Lan</span>', map: '707 Lý Bôn, Phường Trần Lãm, Hưng Yên' },   // map: từ khóa tìm trên Google Maps
-    { name: 'Nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa<span class="fam">Ông Đỗ Đức Dũng · Bà Lường Thị Luyến</span>', map: 'Xã Hoằng Thanh, Thanh Hóa' }
+    { name: 'Nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa<span class="fam">Ông Đỗ Đức Dũng · Bà Lương Thị Luyên</span>', map: 'Xã Hoằng Thanh, Thanh Hóa' }
   ],
   dressTitle: 'GỢI Ý TRANG PHỤC',
   dressText: 'Chúng mình rất vui nếu bạn mặc tông màu kem, vàng champagne, xanh xám nhạt hoặc xanh navy.',
   swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
   rsvpText: 'Bạn vui lòng xác nhận tham dự giúp gia đình trước ngày 10/01/2027 nhé.',
+  thanks: 'Sự hiện diện của Quý vị là niềm vinh hạnh cho gia đình chúng tôi!',
+  /* Chúc phúc online: điền ngân hàng + số tài khoản và/hoặc đặt ảnh QR vào thư mục img (qr-codau.png, qr-chure.png). Chưa điền thì phần này tự ẩn */
+  gift: {
+    title: 'Chúc phúc online',
+    text: 'Nếu chưa thể đến chung vui, bạn có thể gửi lời chúc và mừng cưới tới hai bạn qua mã QR dưới đây. Xin chân thành cảm ơn!',
+    cards: [
+      { who: 'CÔ DÂU', name: 'Thu Thảo', bank: '', acc: '', qr: 'qr-codau' },
+      { who: 'CHÚ RỂ', name: 'Đức Anh', bank: '', acc: '', qr: 'qr-chure' }
+    ]
+  },
   zalo: '',                                     // số Zalo nhận phản hồi, ví dụ 0912345678 (để trống nếu chưa có)
   music: '/nhac/wedding.mp3',
   musicStart: 15,  // bắt đầu nhạc từ giây thứ mấy (bỏ qua đoạn đầu)
@@ -38,7 +48,7 @@ var C = {
   $('introText').textContent = C.intro; $('quoteText').textContent = C.quote;
   $('tlHead').textContent = C.tlHead; $('rsvpText').textContent = C.rsvpText;
   $('dressTitle').textContent = C.dressTitle; $('dressText').textContent = C.dressText;
-  $('sign').textContent = C.n1 + ' & ' + C.n2;
+  $('sign').textContent = C.n1 + ' & ' + C.n2; $('thanks').textContent = C.thanks;
   document.title = 'Thiệp cưới ' + C.n1 + ' & ' + C.n2;
   if (guest) {
     var g = $('guestLine'); g.hidden = false;
@@ -52,7 +62,7 @@ var C = {
     names.forEach(function (n, i) {
       var im = new Image(); im.alt = C.n1 + ' & ' + C.n2; im.decoding = 'async';
       im.onload = function () {
-        var f = document.createElement('figure'); f.className = 'arch rv'; f.appendChild(im); figs[i] = f;
+        var f = document.createElement('figure'), w = document.createElement('div'); f.className = 'arch rv'; w.className = 'arch-in'; w.appendChild(im); f.appendChild(w); figs[i] = f;
         sec.innerHTML = ''; figs.forEach(function (x) { if (x) sec.appendChild(x); }); sec.hidden = false;
         if (typeof io !== 'undefined' && io) sec.querySelectorAll('.rv').forEach(function (el) { io.observe(el); }); else sec.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
       };
@@ -114,7 +124,7 @@ var C = {
   var root = document.documentElement;
   find('envelope', function (u) { root.style.setProperty('--img-envelope', 'url(' + u + ')'); root.classList.add('img-envelope'); });
   find('seal', function (u) { $('sealImg').src = u; $('sealImg').hidden = false; root.classList.add('img-seal'); });
-  find('paper', function (u) { $('paperImg').src = u; root.classList.add('img-paper'); });
+  find('paper', function (u) { $('paperImg').src = u; root.style.setProperty('--img-paper', 'url(' + u + ')'); root.classList.add('img-paper'); });
   find('frame-side', function (u) { $('sideImgL').src = u; $('sideImgR').src = u; root.classList.add('img-side'); });
   find('frame-top', function (u) { $('frTopImg').src = u; root.classList.add('img-frtop'); });
   find('frame-bottom', function (u) { $('frBottomImg').src = u; root.classList.add('img-frbottom'); });
@@ -139,13 +149,18 @@ var C = {
   /* đếm ngược */
   var target = new Date(C.date).getTime();
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  var cdEls = null;
   function tick() {
     var d = Math.max(0, target - Date.now()), s = Math.floor(d / 1000);
-    $('cd').innerHTML =
-      '<div><b>' + Math.floor(s / 86400) + '</b><small>Ngày</small></div>' +
-      '<div><b>' + pad(Math.floor(s % 86400 / 3600)) + '</b><small>Giờ</small></div>' +
-      '<div><b>' + pad(Math.floor(s % 3600 / 60)) + '</b><small>Phút</small></div>' +
-      '<div><b>' + pad(s % 60) + '</b><small>Giây</small></div>';
+    var vals = [String(Math.floor(s / 86400)), pad(Math.floor(s % 86400 / 3600)), pad(Math.floor(s % 3600 / 60)), pad(s % 60)];
+    if (!cdEls) {
+      var lb = ['Ngày', 'Giờ', 'Phút', 'Giây'];
+      $('cd').innerHTML = vals.map(function (v, i) { return '<div><b>' + v + '</b><small>' + lb[i] + '</small></div>'; }).join('');
+      cdEls = $('cd').querySelectorAll('b'); return;
+    }
+    vals.forEach(function (v, i) {
+      if (cdEls[i].textContent !== v) { cdEls[i].textContent = v; cdEls[i].classList.remove('flip'); void cdEls[i].offsetWidth; cdEls[i].classList.add('flip'); }
+    });
   }
   tick(); setInterval(tick, 1000);
 
@@ -191,6 +206,7 @@ var C = {
     var st = $('rStatus');
     function done(copied) {
       st.textContent = copied ? 'Đã sao chép lời xác nhận – bạn dán gửi vào Zalo nhé ♡' : 'Bạn hãy gửi lời xác nhận này qua Zalo nhé ♡';
+      if (yes && window.fxBurst) { var r = document.querySelector('.send').getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top); }
       if (C.zalo) window.open('https://zalo.me/' + C.zalo.replace(/\D/g, ''), '_blank');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function () { done(true); }, function () { done(false); });
