@@ -156,4 +156,37 @@
       });
     });
   }
+
+  /* ---------- trái tim hạt li ti (giữa hai tên) ---------- */
+  (function () {
+    var em = document.querySelector('.names em.heart'); if (!em || reduce) return;
+    var c = document.createElement('canvas'), x = c.getContext('2d'); if (!x) return;
+    var CW = 132, CH = 120, d = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = CW * d; c.height = CH * d; c.className = 'hcv'; c.setAttribute('aria-hidden', 'true');
+    em.classList.add('pix'); em.appendChild(c); x.setTransform(d, 0, 0, d, 0, 0);
+    var cols = trang ? ['#d9a24f', '#e8b867', '#c9854a', '#e9a98a'] : ['#ff5c82', '#ff8fa8', '#e8365f', '#ffc2d0'];
+    var N = innerWidth < 600 ? 900 : 1200, P = [], i;
+    function hx(t) { return 16 * Math.pow(Math.sin(t), 3); }
+    function hy(t) { return -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); }
+    for (i = 0; i < N; i++) {
+      var g = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; /* ~ chuẩn, tụ gần 0 */
+      P.push({ t: rnd(0, 6.2832), k: 1 - Math.abs(g) * .55 + (Math.random() < .12 ? rnd(.05, .25) : 0), ph: rnd(0, 6.28), sp: rnd(1.5, 4), s: rnd(1.3, 2.5), c: cols[(Math.random() * cols.length) | 0], w: rnd(0, 6.28) });
+    }
+    var on = false, t0 = performance.now();
+    function frame(now) {
+      if (!on) return;
+      var tt = (now - t0) / 1000, ph = tt % 1.7, beat = 1 + (ph < .18 ? ph / .18 * .13 : ph < .4 ? .13 * (1 - (ph - .18) / .22) : ph < .55 ? (ph - .4) / .15 * .07 : ph < .8 ? .07 * (1 - (ph - .55) / .25) : 0);
+      x.clearRect(0, 0, CW, CH);
+      var sc = 3.0 * beat, cx = CW / 2, cy = CH / 2 + 2;
+      for (var j = 0; j < P.length; j++) {
+        var p = P[j], jit = Math.sin(tt * p.sp + p.ph) * .6, k = p.k + Math.sin(tt * 1.3 + p.w) * .025;
+        var px = cx + hx(p.t) * sc * k + Math.cos(p.w + tt * 2) * jit, py = cy + (hy(p.t) + 1.5) * sc * k + Math.sin(p.w + tt * 2) * jit;
+        x.globalAlpha = .7 + .3 * ((Math.sin(tt * p.sp * 1.6 + p.ph) + 1) / 2);
+        x.fillStyle = p.c; x.fillRect(px, py, p.s, p.s);
+      }
+      requestAnimationFrame(frame);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting && !document.hidden; if (on) requestAnimationFrame(frame); }).observe(c);
+    else { on = true; requestAnimationFrame(frame); }
+  })();
 })();

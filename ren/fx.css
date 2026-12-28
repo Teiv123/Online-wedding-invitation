@@ -99,3 +99,24 @@ html.autoscrolling{scroll-behavior:auto!important}
 .gc .pill{letter-spacing:.12em;font-size:11px;white-space:nowrap;padding:10px 18px}
 html.theme-hong .heart svg{fill:#e5788f}
 html.theme-trang .heart svg{fill:#d6a77c}
+
+/* gửi lời chúc */
+.wish textarea{width:100%;box-sizing:border-box;border:1px solid #c4a7ab;border-radius:14px;background:#ffffff70;padding:12px 14px;font:italic 1.08rem/1.45 var(--serif);color:#5d4a4e;outline:0;resize:vertical;min-height:96px;margin-bottom:6px}
+.wish textarea:focus,#wName:focus{box-shadow:0 0 0 3px #d8b46a44}
+#wName{width:100%;border:0;border-bottom:1px solid #c4a7ab;background:transparent;padding:8px 0 10px;font:italic 1.15rem var(--serif);color:#5d4a4e;outline:0;margin-bottom:18px;box-sizing:border-box}
+.trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.wlist{display:flex;flex-direction:column;gap:14px;margin-top:26px;text-align:left}
+.wc{padding:14px 18px 12px;border-radius:18px;background:linear-gradient(180deg,#fffdfa,#f8f2ea);box-shadow:0 6px 18px #5a40401f,inset 0 0 0 1px #ffffffaa;animation:wcin .7s cubic-bezier(.2,.8,.2,1) both}
+.wc.fresh{box-shadow:0 0 0 2px #d8b46a99,0 8px 22px #5a404033}
+.wc b{display:block;font-family:var(--script);font-weight:400;font-size:1.45rem;line-height:1.15;color:#5d4a4e}
+.wc p{margin:6px 0 4px;font-size:1.02rem;line-height:1.45;color:#5d4a4e;white-space:pre-wrap;word-break:break-word}
+.wc time{font-size:.74rem;letter-spacing:.06em;opacity:.6}
+.wempty{text-align:center;font-style:italic;opacity:.7;margin:6px 0}
+.wmore{margin:18px auto 0}
+@keyframes wcin{from{opacity:0;transform:translateY(16px) scale(.97)}}
+
+/* trái tim hạt */
+.names em.heart.pix{margin:-2px 0 -4px}
+.heart.pix svg{display:none}
+.hcv{display:block;width:132px;height:120px;filter:drop-shadow(0 0 8px #ff5c8266)}
+html.theme-trang .hcv{filter:drop-shadow(0 0 8px #e6c27a77)}

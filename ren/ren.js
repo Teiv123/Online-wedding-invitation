@@ -29,6 +29,8 @@ var C = {
       { who: 'CHÚ RỂ', name: 'Đức Anh', bank: '', acc: '', qr: 'qr-chure' }
     ]
   },
+  /* Lời chúc + danh sách xác nhận: dán địa chỉ Google Apps Script (xem file HUONG-DAN-LOI-CHUC.md). Để trống thì phần Gửi lời chúc tự ẩn */
+  wishApi: '',
   zalo: '',                                     // số Zalo nhận phản hồi, ví dụ 0912345678 (để trống nếu chưa có)
   music: '/nhac/wedding.mp3',
   musicStart: 15,  // bắt đầu nhạc từ giây thứ mấy (bỏ qua đoạn đầu)

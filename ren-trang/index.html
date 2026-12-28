@@ -208,6 +208,23 @@
     </form>
   </section>
 
+  <section class="s wish" id="wishSec" hidden>
+    <svg class="orn rv"><use href="#i-flourish"/></svg>
+    <h2 class="script rv">Gửi lời chúc</h2>
+    <p class="body rv" id="wishIntro">Hãy để lại một lời chúc gửi tới hai bạn nhé ♡</p>
+    <form class="form rv" id="wishForm" autocomplete="off">
+      <label class="lbl" for="wName">TÊN CỦA BẠN</label>
+      <input id="wName" type="text" maxlength="60" required placeholder="Nhập họ và tên">
+      <label class="lbl" for="wMsg">LỜI CHÚC</label>
+      <textarea id="wMsg" maxlength="400" rows="4" required placeholder="Viết lời chúc của bạn…"></textarea>
+      <input type="text" id="wTrap" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+      <button class="send" type="submit">GỬI LỜI CHÚC</button>
+      <p class="status" id="wStatus" role="status"></p>
+    </form>
+    <div class="wlist" id="wList" aria-live="polite"></div>
+    <button class="pill wmore" id="wMore" type="button" hidden>XEM THÊM LỜI CHÚC</button>
+  </section>
+
   <section class="s gift" id="giftSec" hidden>
     <svg class="orn rv"><use href="#i-flourish"/></svg>
     <h2 class="script rv" id="giftTitle">Chúc phúc online</h2>
@@ -230,5 +247,6 @@
 <audio id="bgm" preload="none"></audio>
 <script src="/ren/ren.js"></script>
 <script src="/ren/fx.js"></script>
+<script src="/ren/wish.js"></script>
 </body>
 </html>
