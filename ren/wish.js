@@ -42,11 +42,11 @@
     var st = $('wStatus'), name = $('wName').value.trim(), msg = $('wMsg').value.trim();
     if ($('wTrap').value) return;
     if (!name || !msg) return;
-    var last = +localStorage.getItem(sentKey) || 0;
+    var last = 0; try { last = +localStorage.getItem(sentKey) || 0; } catch (x) {}
     if (Date.now() - last < 5000) { st.textContent = 'Bạn gửi hơi nhanh, đợi một chút rồi gửi tiếp nhé ♡'; return; }
     var btn = form.querySelector('.send'); btn.disabled = true; st.textContent = 'Đang gửi…';
     post({ type: 'wish', name: name, msg: msg }).then(function () {
-      localStorage.setItem(sentKey, String(Date.now()));
+      try { localStorage.setItem(sentKey, String(Date.now())); } catch (x) {}
       wishes.unshift({ n: name, m: msg, t: Date.now() }); shown = Math.max(shown, PAGE); render();
       var first = list.querySelector('.wc'); if (first) first.classList.add('fresh');
       $('wMsg').value = ''; st.textContent = 'Cảm ơn bạn! Lời chúc đã được gửi ♡';

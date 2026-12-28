@@ -141,3 +141,14 @@ html.theme-trang :is(.names2,.date,.with,.wc p,.gbank,.gacc,.gname,.tl h3,.pl h3
 .prog>span{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px dashed #b8949a88;font-size:1.04rem;line-height:1.35}
 html.theme-trang .prog>span{border-top-color:#b3a58f99}
 .prog b{flex:0 0 62px;text-align:right;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+
+/* ===== dự phòng cho Zalo/Messenger/Safari đời cũ ===== */
+body.locked{height:100vh;height:100svh}
+.letter,.cover{min-height:100vh;min-height:100svh}
+.env-hint{bottom:12vh;bottom:12svh}
+.skip{bottom:3vh;bottom:3svh}
+html.img-frtop .cover{padding-top:clamp(150px,27vh,230px);padding-top:clamp(150px,27svh,230px)}
+html.img-frbottom .cover{padding-bottom:clamp(120px,20vh,200px);padding-bottom:clamp(120px,20svh,200px)}
+/* viền sáng chạy quanh chỉ bật khi trình duyệt hỗ trợ đục lỗ viền */
+.arch::after,.gc::after{display:none}
+@supports ((-webkit-mask-composite:xor) or (mask-composite:exclude)){.arch::after,.gc::after{display:block}}

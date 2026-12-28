@@ -8,6 +8,18 @@
   root.classList.add(trang ? 'theme-trang' : 'theme-hong');
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
 
+  /* sao chép an toàn cho cả trình duyệt trong Zalo/Messenger */
+  window.fxCopy = function (text, cb, el) {
+    function legacy() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand && document.execCommand('copy'); document.body.removeChild(ta); cb(!!ok);
+      } catch (e) { cb(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { cb(true); }, legacy); else legacy();
+  };
+
   /* ---------- canvas: cánh hoa, lấp lánh, pháo giấy ---------- */
   var cv = $('fxc'), ctx = cv && cv.getContext && cv.getContext('2d');
   var W = 0, H = 0, dpr = 1, parts = [], running = false, lastT = 0, slowRun = 0, fade = 0, petalsOn = false;
@@ -151,8 +163,12 @@
       if (c.qr) findImg(c.qr, function (u) { var q = el.querySelector('.qr'); q.querySelector('img').src = u; q.hidden = false; show(); });
       var cp = el.querySelector('.copy');
       if (cp) cp.addEventListener('click', function () {
-        var done = function () { cp.textContent = 'ĐÃ SAO CHÉP ✓'; var r = cp.getBoundingClientRect(); window.fxBurst && fxBurst(r.left + r.width / 2, r.top, 30); setTimeout(function () { cp.textContent = 'SAO CHÉP SỐ TÀI KHOẢN'; }, 2000); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.acc).then(done, done); else done();
+        fxCopy(c.acc, function (ok) {
+          cp.textContent = ok ? 'ĐÃ SAO CHÉP ✓' : 'GIỮ SỐ TÀI KHOẢN ĐỂ SAO CHÉP';
+          if (ok) { var r = cp.getBoundingClientRect(); window.fxBurst && fxBurst(r.left + r.width / 2, r.top, 30); }
+          else { var b = el.querySelector('.gacc b'), sel = window.getSelection && getSelection(); if (b && sel) { var rg = document.createRange(); rg.selectNodeContents(b); sel.removeAllRanges(); sel.addRange(rg); } }
+          setTimeout(function () { cp.textContent = 'SAO CHÉP SỐ TÀI KHOẢN'; }, 2500);
+        });
       });
     });
   }
