@@ -15,7 +15,7 @@ var C = {
     { name: 'Tư gia nhà gái', addr: 'SN 10A – 707 Lý Bôn<br>Phường Trần Lãm, tỉnh Hưng Yên<span class="fam">Ông Lê Minh Diên · Bà Trần Thị Lan</span>', map: '707 Lý Bôn, Phường Trần Lãm, Hưng Yên' },   // map: từ khóa tìm trên Google Maps
     { name: 'Nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa<span class="fam">Ông Đỗ Đức Dũng · Bà Lương Thị Luyên</span>', map: 'Xã Hoằng Thanh, Thanh Hóa' }
   ],
-  dressTitle: 'GỢI Ý TRANG PHỤC',
+  dressTitle: 'GỢI Ý DRESS CODE',
   dressText: 'Chúng mình rất vui nếu bạn mặc tông màu kem, vàng champagne, xanh xám nhạt hoặc xanh navy.',
   swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
   rsvpText: 'Bạn vui lòng xác nhận tham dự giúp gia đình trước ngày 10/01/2027 nhé.',
