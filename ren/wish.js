@@ -43,7 +43,7 @@
     if ($('wTrap').value) return;
     if (!name || !msg) return;
     var last = +localStorage.getItem(sentKey) || 0;
-    if (Date.now() - last < 20000) { st.textContent = 'Bạn gửi hơi nhanh, đợi một chút rồi gửi tiếp nhé ♡'; return; }
+    if (Date.now() - last < 5000) { st.textContent = 'Bạn gửi hơi nhanh, đợi một chút rồi gửi tiếp nhé ♡'; return; }
     var btn = form.querySelector('.send'); btn.disabled = true; st.textContent = 'Đang gửi…';
     post({ type: 'wish', name: name, msg: msg }).then(function () {
       localStorage.setItem(sentKey, String(Date.now()));
