@@ -221,3 +221,16 @@ html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env
 @keyframes swish{0%,100%{transform:skewX(-5deg) scaleX(.97)}50%{transform:skewX(5deg) scaleX(1.06)}}
 @keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.dance.on *{animation:none!important}}
+
+.dvid{display:none;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:opacity .25s ease;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 58%,transparent 100%)}
+.dance.vid .dvid{display:block}
+.dance.vid .dsvg{display:none}
+
+.addr .fam{display:block;margin-top:8px;font-size:.86em;opacity:.78;letter-spacing:.02em}
+.tl p small{font-size:.82em;opacity:.75}
+
+.photo{padding:30px 0 40px}
+.arch{margin:0 auto 26px;width:min(78%,300px);border-radius:999px 999px 20px 20px;padding:7px;background:linear-gradient(160deg,#fff8e6,#e6cfa6 45%,#fff5dc);box-shadow:0 14px 34px #5a40402e,0 0 0 1px #ffffff88 inset}
+.arch img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 14px 14px}
+
+.dance.vid:not(.multi) .dhint{display:none}

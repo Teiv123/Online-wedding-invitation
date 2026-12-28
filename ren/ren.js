@@ -2,22 +2,23 @@
 var C = {
   n1: 'Thu Thảo',
   n2: 'Đức Anh',
-  date: '2027-01-17T10:00:00+07:00',          // dùng cho đếm ngược
-  dateBig: '17 · 01 · 2027',
-  intro: 'Gia đình hai bên trân trọng kính mời bạn đến chung vui trong ngày vui trọng đại của chúng mình. Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của gia đình.',
+  date: '2027-01-16T16:30:00+07:00',          // dùng cho đếm ngược
+  dateBig: '16 · 01 · 2027',
+  intro: 'Gia đình chúng tôi trân trọng kính mời bạn tới dự bữa cơm thân mật mừng lễ Vu Quy của hai con chúng tôi. Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của gia đình.',
   quote: '“Trăm năm tình viễn, một đời yêu thương.”',
-  tlHead: 'HAI NGÀY VUI · HAI MIỀN QUÊ',
+  tlHead: 'NHỮNG NGÀY VUI',
   events: [
-    { when: 'CHỦ NHẬT · 17 · 01 · 2027', title: 'Lễ cưới nhà gái', desc: 'Tại Thái Bình', icon: 'i-rings', ill: 'rings' },
-    { when: 'THỨ HAI · 18 · 01 · 2027', title: 'Lễ cưới nhà trai', desc: 'Tại Thanh Hóa', icon: 'i-coupes', ill: 'champagne' }
+    { when: 'THỨ BẢY · 16 · 01 · 2027', title: 'Bữa cơm thân mật', desc: '16 giờ 30 · Tư gia nhà gái<br><small>(Tức ngày 09 tháng 12 năm Bính Ngọ)</small>', icon: 'i-coupes', ill: 'champagne' },
+    { when: 'CHỦ NHẬT · 17 · 01 · 2027', title: 'Lễ Vu Quy', desc: '6 giờ 00 · Tư gia nhà gái<br><small>(Tức ngày 10 tháng 12 năm Bính Ngọ)</small>', icon: 'i-rings', ill: 'rings' },
+    { when: 'THỨ HAI · 18 · 01 · 2027', title: 'Lễ cưới nhà trai', desc: 'Tại Thanh Hóa<br><small>(Giờ giấc sẽ thông báo sau)</small>', icon: 'i-rings', ill: 'rings' }
   ],
   places: [
-    { name: 'Nhà gái', addr: 'Thái Bình', map: 'Thái Bình' },            // map: từ khóa tìm trên Google Maps (nên ghi địa chỉ đầy đủ)
-    { name: 'Nhà trai', addr: 'Thanh Hóa', map: 'Thanh Hóa' }
+    { name: 'Tư gia nhà gái', addr: 'SN 10A – 707 Lý Bôn<br>Phường Trần Lãm, tỉnh Hưng Yên<span class="fam">Ông Lê Minh Diên · Bà Trần Thị Lan</span>', map: '707 Lý Bôn, Phường Trần Lãm, Hưng Yên' },   // map: từ khóa tìm trên Google Maps
+    { name: 'Nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa<span class="fam">Ông Đỗ Đức Dũng · Bà Lường Thị Luyến</span>', map: 'Xã Hoằng Thanh, Thanh Hóa' }
   ],
   dressTitle: 'GỢI Ý TRANG PHỤC',
-  dressText: 'Chúng mình rất vui nếu bạn mặc tông màu kem, vàng champagne hoặc xanh đậm.',
-  swatches: ['#f2e6d3', '#e3cf9f', '#cdbba3', '#7f95ad', '#2f4663'],
+  dressText: 'Chúng mình rất vui nếu bạn mặc tông màu kem, vàng champagne, xanh xám nhạt hoặc xanh navy.',
+  swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
   rsvpText: 'Bạn vui lòng xác nhận tham dự giúp gia đình trước ngày 10/01/2027 nhé.',
   zalo: '',                                     // số Zalo nhận phản hồi, ví dụ 0912345678 (để trống nếu chưa có)
   music: '/nhac/wedding.mp3',
@@ -45,6 +46,20 @@ var C = {
     var b = document.createElement('b'); b.textContent = guest; g.appendChild(b);
   }
 
+  /* ảnh cưới (tùy chọn): đặt couple.jpg, couple-2.jpg, couple-3.jpg, couple-4.jpg vào thư mục img */
+  (function () {
+    var sec = $('photoSec'), base = document.body.getAttribute('data-img') || '', names = ['couple', 'couple-2', 'couple-3', 'couple-4'], figs = [];
+    names.forEach(function (n, i) {
+      var im = new Image(); im.alt = C.n1 + ' & ' + C.n2; im.decoding = 'async';
+      im.onload = function () {
+        var f = document.createElement('figure'); f.className = 'arch rv'; f.appendChild(im); figs[i] = f;
+        sec.innerHTML = ''; figs.forEach(function (x) { if (x) sec.appendChild(x); }); sec.hidden = false;
+        if (typeof io !== 'undefined' && io) sec.querySelectorAll('.rv').forEach(function (el) { io.observe(el); }); else sec.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
+      };
+      im.src = base + n + '.jpg';
+    });
+  })();
+
   var tl = '';
   C.events.forEach(function (e) {
     tl += '<div class="tl rv"><span class="slot" data-ill="' + e.ill + '"><svg viewBox="0 0 130 100"><use href="#' + e.icon + '"/></svg></span><p class="when">' + e.when + '</p><h3>' + e.title + '</h3><p>' + e.desc + '</p></div>';
@@ -67,6 +82,19 @@ var C = {
       b.classList.add('on');
       dance.style.setProperty('--gown', b.dataset.c); dance.style.setProperty('--suit', b.dataset.c);
     });
+    /* video người thật (tùy chọn): đặt dress-1.mp4 … dress-5.mp4 (theo thứ tự màu) hoặc dress.mp4 vào thư mục img */
+    var base = document.body.getAttribute('data-img') || '', vid = $('dvid'), map = {}, def = null, cur = -1;
+    function probe(url, ok) { fetch(url, { method: 'HEAD' }).then(function (r) { if (r.ok && /video|octet/.test(r.headers.get('content-type') || 'video')) ok(url); }).catch(function () {}); }
+    function show(i) {
+      var u = map[i] || def; if (!u || u === cur) return; cur = u;
+      vid.style.opacity = 0;
+      setTimeout(function () { vid.src = u; vid.load(); var p = vid.play(); if (p && p.catch) p.catch(function () {}); vid.style.opacity = 1; }, 220);
+    }
+    var sel = 0;
+    C.swatches.forEach(function (c, i) { probe(base + 'dress-' + (i + 1) + '.mp4', function (u) { map[i] = u; if (!def) def = u; dance.classList.add('vid'); if (Object.keys(map).length > 1) dance.classList.add('multi'); show(sel); }); });
+    probe(base + 'dress.mp4', function (u) { def = u; dance.classList.add('vid'); show(sel); });
+    $('swatches').addEventListener('click', function (e) { var b = e.target.closest('.sw'); if (!b) return; sel = [].indexOf.call(b.parentNode.children, b); show(sel); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (!dance.classList.contains('vid') || !vid.src) return; if (x.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); }); }, { threshold: .2 }).observe(dance);
     var a = $('bgm');
     a.addEventListener('pause', function () { dance.classList.add('still'); });
     a.addEventListener('play', function () { dance.classList.remove('still'); });
