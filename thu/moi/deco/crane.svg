@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220">
+<defs>
+<linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0f5a47"/><stop offset=".6" stop-color="#2b8c74"/><stop offset="1" stop-color="#6fc3a5"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8e0e6"/></linearGradient>
+<path id="f" d="M0,0 C-7,-26 -9,-60 0,-98 C9,-60 7,-26 0,0Z"/>
+<path id="s" d="M0,0 C-6,-18 -7,-40 0,-64 C7,-40 6,-18 0,0Z"/>
+</defs>
+<g stroke="#f0c27a" stroke-width="1.6" stroke-linejoin="round">
+<!-- tail & legs -->
+<path d="M62,138 C40,150 22,166 6,190 C30,172 46,166 70,150Z" fill="#1c2b33"/>
+<path d="M70,140 C52,164 40,184 30,206" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+<path d="M78,142 C64,166 56,186 50,208" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+<!-- far wing -->
+<g transform="translate(112 104)" opacity=".92">
+<use href="#f" fill="url(#g)" transform="rotate(-50)"/><use href="#f" fill="url(#g)" transform="rotate(-36)"/><use href="#f" fill="url(#g)" transform="rotate(-22)"/><use href="#f" fill="url(#g)" transform="rotate(-8)"/><use href="#f" fill="url(#g)" transform="rotate(6)"/>
+</g>
+<!-- body -->
+<path d="M52,134 C72,108 112,96 150,104 C168,108 176,116 170,126 C150,146 96,156 52,134Z" fill="url(#w)"/>
+<!-- neck + head -->
+<path d="M160,108 C188,98 200,78 188,50 C184,40 186,32 192,26" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+<path d="M160,108 C188,98 200,78 188,50 C184,40 186,32 192,26" fill="none" stroke="#f0c27a" stroke-width="15" stroke-linecap="round" opacity=".0"/>
+<path d="M192,26 C187,14 200,10 206,18 L232,24 L206,27Z" fill="#fff"/>
+<path d="M205,20 L234,24 L206,27Z" fill="#c9a24a" stroke="none"/>
+<circle cx="198" cy="17" r="5" fill="#d4182c" stroke="none"/>
+<path d="M190,26 C192,36 188,48 182,58" fill="none" stroke="#1c2b33" stroke-width="3" stroke-linecap="round"/>
+<circle cx="200" cy="19" r="1.6" fill="#1c2b33" stroke="none"/>
+<!-- near wing: coverts + primaries -->
+<g transform="translate(110 108)">
+<use href="#f" fill="url(#g)" transform="rotate(-62)"/><use href="#f" fill="url(#g)" transform="rotate(-48)"/><use href="#f" fill="url(#g)" transform="rotate(-34)"/><use href="#f" fill="url(#g)" transform="rotate(-20)"/><use href="#f" fill="url(#g)" transform="rotate(-6)"/><use href="#f" fill="url(#g)" transform="rotate(8)"/>
+<use href="#s" fill="url(#w)" transform="rotate(-54) scale(.9)"/><use href="#s" fill="url(#w)" transform="rotate(-38) scale(.9)"/><use href="#s" fill="url(#w)" transform="rotate(-22) scale(.9)"/><use href="#s" fill="url(#w)" transform="rotate(-6) scale(.85)"/><use href="#s" fill="url(#w)" transform="rotate(10) scale(.8)"/>
+<path d="M0,0 C-22,-12 -38,-4 -42,12 C-20,22 10,16 22,6Z" fill="url(#w)"/>
+</g>
+</g>
+</svg>

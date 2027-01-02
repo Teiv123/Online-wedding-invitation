@@ -1,0 +1,36 @@
+var Q={};
+self.addEventListener('install',function(){self.skipWaiting()});
+self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
+function P(u){return new URL(u).searchParams}
+function inj(s){return '<script>(function(){var S="'+s+'",f=window.fetch;window.ERR=[];window.fetch=function(u,o){u=String(u&&u.url||u);if(u.indexOf("script.google.com")>-1||u.indexOf("chatgpt.site")>-1)return Promise.resolve(new Response(\'{"ok":true,"wishes":[]}\',{headers:{"content-type":"application/json"}}));return f.apply(this,arguments)};addEventListener("error",function(e){if(e.message)ERR.push(e.message)});addEventListener("unhandledrejection",function(e){ERR.push("rej "+(e.reason&&e.reason.message))});window.open=function(){return null};'
++'if(S=="chan"){var p=HTMLMediaElement.prototype.play,n=0;HTMLMediaElement.prototype.play=function(){if(this.tagName=="AUDIO"&&!window.TAPPED)return Promise.reject(new DOMException("NotAllowed","NotAllowedError"));return p.apply(this,arguments)}}'
++'if(S=="cu"){delete window.DecompressionStream;delete Object.hasOwn;delete Element.prototype.replaceChildren;delete String.prototype.replaceAll}'
++'})()<\/script>'}
+function old(t){return t.replace(/inset:[^;}]*;?/g,'').replace(/[\w-]+:[^;{}]*\d(?:s|d)vh[^;{}]*;?/g,'').replace(/aspect-ratio:[^;}]*;?/g,'')}
+var bw={};
+function pace(key,body,rate){ // mọi file của một lượt thử dùng chung băng thông
+  var r=body.getReader();
+  return new ReadableStream({pull:function(c){return r.read().then(function(x){if(x.done){c.close();return}
+    var b=bw[key]||(bw[key]={t:0}),now=Date.now();b.t=Math.max(b.t,now)+x.value.length/rate;
+    return new Promise(function(k){setTimeout(function(){try{c.enqueue(x.value)}catch(e){}k()},b.t-now)})})},cancel:function(){r.cancel()}},{highWaterMark:0});
+}
+self.addEventListener('fetch',function(e){e.respondWith((async function(){
+  var u=new URL(e.request.url),page;
+  if(e.request.mode==='navigate'&&u.pathname.indexOf('/thu/k')===0)page=u;
+  else{var c=e.clientId&&await self.clients.get(e.clientId);if(!c||new URL(c.url).pathname.indexOf('/thu/k')!==0)return fetch(e.request);page=new URL(c.url)}
+  var q=page.searchParams,set=q.get('set'),s=q.get('s'),key=q.get('id'),pre=set==='moi'?'/thu/moi':'';
+  if(e.request.mode==='navigate'){
+    var h=await (await fetch(pre+'/'+q.get('p')+'/index.html',{cache:'no-store'})).text();
+    if(s==='cham')await new Promise(function(k){setTimeout(k,600)});
+    if(s==='cu')h=h.replace(/<style>[\s\S]*?<\/style>/g,old);
+    return new Response(h.replace('<head>','<head>'+inj(s)),{headers:{'content-type':'text/html;charset=utf-8'}});
+  }
+  if(u.origin!==location.origin){ if(s==='cham'&&u.hostname==='fonts.googleapis.com')await new Promise(function(k){setTimeout(k,1500)}); return fetch(e.request); }
+  if(s==='hong'&&/\/(ren|enhance)\.js$/.test(u.pathname)&&!u.search)return Response.error();
+  var hd={};var rg=e.request.headers.get('range');if(rg)hd.range=rg;
+  var r=await fetch(pre+u.pathname,{method:e.request.method,headers:hd,cache:s==='cham'?'no-store':'default'});
+  if(e.request.method==='HEAD')return r;
+  if(s==='cu'&&/\.css$/.test(u.pathname))return new Response(old(await r.text()),{headers:{'content-type':'text/css'}});
+  if(s==='cham'||s==='voi'){await new Promise(function(k){setTimeout(k,250)});if(r.body)return new Response(pace(key,r.body,150),{status:r.status,headers:r.headers})}
+  return r;
+})())});
