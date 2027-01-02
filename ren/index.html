@@ -123,15 +123,39 @@
     <blockquote class="quote rv"><p id="quoteText"></p></blockquote>
   </section>
 
-  <section class="s timeline">
-    <h2 class="script big rv">Lịch trình</h2>
-    <p class="kicker rv small" id="tlHead"></p>
-    <div id="tlList"></div>
+  <!-- Tiệc hai nhà (nội dung ở C.parties trong /ren/ren.js) -->
+  <section class="s party" id="partySec">
+    <span class="slot pty-ill rv" data-ill="champagne"><svg viewBox="0 0 130 100"><use href="#i-coupes"/></svg></span>
+    <h2 class="script big rv">Tiệc cưới</h2>
+    <div class="ptabs rv" id="partyTabs" role="tablist" aria-label="Chọn tiệc"></div>
+    <div class="ppanels rv" id="partyPanels"></div>
   </section>
 
-  <section class="s place">
-    <h2 class="script big rv">Địa điểm</h2>
-    <div id="placeList"></div>
+  <!-- Timeline (nội dung ở C.timeline) -->
+  <section class="s tline" id="tlineSec">
+    <div class="tline-bg" id="tlineBg" aria-hidden="true"></div>
+    <div class="tline-in">
+      <span class="slot tline-ill rv" data-ill="rings"><svg viewBox="0 0 120 90"><use href="#i-rings"/></svg></span>
+      <h2 class="script big rv">Timeline</h2>
+      <p class="tline-sub rv" id="tlineSub"></p>
+      <ol class="tline-list" id="tlineList"></ol>
+    </div>
+  </section>
+
+  <!-- Album ảnh (danh sách ảnh ở C.album) -->
+  <section class="s album" id="albumSec" hidden>
+    <h2 class="script big rv">Our Memories</h2>
+    <div class="al-strip rv" id="alStrip" hidden></div>
+    <div class="al-grid rv" id="alGrid" hidden></div>
+    <div class="al-stage rv" id="alStage" role="group" aria-label="Album ảnh cưới">
+      <div class="al-slides" id="alSlides"></div>
+      <button class="al-nav al-prev" id="alPrev" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="al-nav al-next" id="alNext" type="button" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="al-like" id="alLike" type="button" aria-label="Thả tim ảnh" aria-pressed="false"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21S2.2 14.6 2.2 7.8C2.2 4.6 4.6 2.5 7.4 2.5c1.9 0 3.7 1 4.6 2.7.9-1.7 2.7-2.7 4.6-2.7 2.8 0 5.2 2.1 5.2 5.3C21.8 14.6 12 21 12 21z"/></svg></button>
+      <span class="al-count" id="alCount" aria-live="polite"></span>
+    </div>
+    <div class="al-thumbs rv" id="alThumbs"></div>
+    <p class="al-hint rv">Chạm vào ảnh để xem lớn</p>
   </section>
 
   <section class="s count">
@@ -242,10 +266,18 @@
   </section>
 
 </main>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn" hidden>
+  <img id="lbxImg" alt="">
+  <button class="lbx-x" id="lbxClose" type="button" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="al-nav al-prev" id="lbxPrev" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="al-nav al-next" id="lbxNext" type="button" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="lbx-n" id="lbxCount"></span>
+</div>
 <canvas id="fxc" aria-hidden="true"></canvas>
 <button class="autobtn" id="autoBtn" type="button" aria-label="Tự cuộn xuống" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <audio id="bgm" preload="none"></audio>
 <script src="/ren/ren.js"></script>
+<script src="/ren/sections.js"></script>
 <script src="/ren/fx.js"></script>
 <script src="/ren/wish.js"></script>
 </body>
