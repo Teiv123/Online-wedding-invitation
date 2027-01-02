@@ -102,6 +102,7 @@ body:not(.locked) .vine{opacity:1}
 .swatches{display:flex;justify-content:center;gap:12px;margin:0 0 24px}
 .swatches i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px #00000014,0 3px 8px #6b4a4d33,inset 0 4px 6px #ffffff88}
 
+Hãy thận trọng khi sử dụng mã.
 .rsvp-t{font-weight:500;font-size:1.55rem;letter-spacing:.42em;margin:6px 0 14px;color:#5d4a4e;padding-left:.42em}
 .form{margin-top:20px;text-align:left}
 .lbl{display:block;font-size:11.5px;letter-spacing:.3em;color:var(--ink2);margin-bottom:2px}
@@ -115,22 +116,19 @@ body:not(.locked) .vine{opacity:1}
 .status{min-height:1.5em;margin:14px 0 0;text-align:center;font-style:italic;font-size:.98rem;color:#7a5f64}
 .with{margin:18px 0 0;font-style:italic;font-size:1.1rem}
 .names2{font-family:var(--script);font-size:1.95rem;white-space:nowrap;margin:2px 0 8px;color:#5d4a4e}
-
 .music{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));right:max(12px,calc(50% - 228px));width:42px;height:42px;border-radius:50%;border:1px solid #d6bcbf;background:#fffdfacc;backdrop-filter:blur(6px);color:#7a5f64;display:grid;place-items:center;padding:0;box-shadow:0 4px 12px #6b4a4d26}
 .music span{font-size:20px;line-height:1;animation:spin 6s linear infinite;display:block}
 .music.paused span{animation-play-state:paused;opacity:.55}
 .music.paused::after{content:"";position:absolute;width:22px;height:1.5px;background:#7a5f64;transform:rotate(-45deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* hiện dần khi cuộn */
+/* hiện dần khi cuộn /
 .rv{opacity:0;transform:translateY(22px);filter:blur(7px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
 .rv.on{opacity:1;transform:none;filter:none}
 .names.rv.on span:nth-child(1){animation:nm 1.4s .1s both}.names.rv.on span:nth-child(3){animation:nm 1.4s .45s both}
 @keyframes nm{from{opacity:0;filter:blur(10px);letter-spacing:.12em}}
 @media(min-width:481px){.letter{box-shadow:0 0 80px #4a2c3040}}
 @media(max-width:360px){.letter{padding-inline:52px}.names{font-size:2.9rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none;filter:none}}
-
+@media(prefers-reduced-motion:reduce){,::before,::after{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none;filter:none}}
 /* ---------- Ảnh thay thế (tự bật khi có file trong thư mục img/) ---------- */
 .paper,.side,.fr{display:none}
 .paper img,.side img,.fr img{display:block;width:100%}
@@ -167,7 +165,6 @@ html.img-chandelier .chand.slot{animation:none}
 .tl .slot{width:140px;height:104px;margin:0 auto 14px}
 .pl .slot{width:210px;height:116px;margin:0 auto 10px}
 .tl .slot svg,.pl .slot svg{width:100%;height:100%;margin:0}
-
 /* ánh sáng chạy viền quanh tờ thiệp */
 .frame-light{position:fixed;z-index:5;top:8px;bottom:8px;left:50%;width:min(calc(100vw - 16px),464px);transform:translateX(-50%);border-radius:18px;pointer-events:none;opacity:0;transition:opacity 2s ease 2.6s}
 .frame-light{overflow:hidden;padding:3px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);display:none}
@@ -180,7 +177,6 @@ html.img-frtop .cover{padding-top:clamp(150px,27svh,230px)}
 html.img-frbottom .cover{padding-bottom:clamp(120px,20svh,200px)}
 .fr{left:-8px;right:-8px}
 html.img-envelope .env-hint,html.img-envelope .skip{color:#5d4b3e;text-shadow:0 0 10px #fff,0 0 4px #fffc}
-
 /* ===== mở thư kiểu thật: nắp lật lên, lộ tờ thiệp bên trong (chế độ ảnh) ===== */
 html.img-envelope .envelope{background:none;perspective:1700px;perspective-origin:50% 0;transition:visibility 0s 4s}
 html.img-envelope .envelope.opening{opacity:1;filter:none;visibility:hidden}
@@ -198,11 +194,10 @@ html.img-envelope .envelope.opening .env-hint,html.img-envelope .envelope.openin
 html.img-envelope .letter{transition:opacity .9s ease 0s}
 html.img-envelope .side{transition:opacity 1.6s ease 1.4s}
 html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env-body{transition-duration:.01s!important;transition-delay:0s!important}
-
 /* ===== cặp đôi khiêu vũ ở phần trang phục ===== */
 .swatches .sw{width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px #00000014,0 3px 8px #6b4a4d33,inset 0 4px 6px #ffffff88;transition:transform .3s}
 .swatches .sw.on{transform:scale(1.18);box-shadow:inset 0 0 0 1px #00000014,0 0 0 3px #fff,0 0 0 5px #b79a8c,0 4px 10px #6b4a4d44}
-.dance{width:min(100%,320px);margin:0 auto 18px;text-align:center}
+.dance{position:relative;overflow:hidden;width:min(100%,320px);margin:0 auto 18px;text-align:center;border-radius:18px}
 .dsvg{width:100%;height:auto;display:block;overflow:visible}
 .dance .gown{fill:var(--gown);transition:fill .7s ease}
 .dance .suit{fill:var(--suit);transition:fill .7s ease}
@@ -222,19 +217,287 @@ html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env
 @keyframes swish{0%,100%{transform:skewX(-5deg) scaleX(.97)}50%{transform:skewX(5deg) scaleX(1.06)}}
 @keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.dance.on *{animation:none!important}}
-
-.dvid{display:none;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:opacity .25s ease;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 58%,transparent 100%)}
+.dvid{display:none;width:100%;max-width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;transition:opacity .25s ease}
 .dance.vid .dvid{display:block}
 .dance.vid .dsvg{display:none}
-
 .addr .fam{display:block;margin-top:8px;font-size:.86em;opacity:.78;letter-spacing:.02em}
 .tl p small{font-size:.82em;opacity:.75}
-
 .photo{padding:30px 0 40px}
 .arch{margin:0 auto 26px;width:min(78%,300px);border-radius:999px 999px 20px 20px;padding:7px;background:linear-gradient(160deg,#fff8e6,#e6cfa6 45%,#fff5dc);box-shadow:0 14px 34px #5a40402e,0 0 0 1px #ffffff88 inset}
 .arch img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 14px 14px}
-
 .dance.vid:not(.multi) .dhint{display:none}
-
 /* nền ngoài khung thiệp (màn hình rộng) cùng tông với giấy thiệp */
 html.img-paper body{background:#f8e4e3 var(--img-paper) center/cover fixed}
+
+---
+
+### 2. Toàn bộ file `ren/ren.js`
+```javascript
+/* ===== CHỈNH NỘI DUNG THIỆP TẠI ĐÂY ===== */
+var C = {
+  n1: 'Thu Thảo',
+  n2: 'Đức Anh',
+  date: '2027-01-17T10:30:00+07:00',          // dùng cho đếm ngược
+  dateBig: '17 · 01 · 2027',                    // ngày ở đầu thiệp
+  dateEnd: '17.01.2027',                        // ngày ở cuối thiệp, dưới tên
+  intro: 'Gia đình chúng tôi trân trọng kính mời bạn tới dự bữa cơm thân mật mừng lễ Vu Quy của hai con chúng tôi. Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của gia đình.',
+  quote: '“Trăm năm tình viễn, một đời yêu thương.”',
+  /* ----- TIỆC HAI NHÀ: mỗi bên một tab. time: giờ tiệc, hai dòng cách nhau bằng <br>; map: từ khóa tìm trên Google Maps ----- */
+  partyOpen: 'gai',     // tab mở sẵn: 'trai' hoặc 'gai'
+  parties: [
+    { id: 'trai', tab: 'Tiệc nhà trai', title: 'Khai tiệc sau lễ đón dâu',
+      time: '10 giờ 30', d: '17', m: '01', y: '27', dow: 'Chủ Nhật', lunar: 'Tức ngày 10 tháng 12 năm Bính Ngọ',
+      place: 'Tư gia nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa', fam: 'Ông Đỗ Đức Dũng<br>Bà Lương Thị Luyên', map: 'Xã Hoằng Thanh, Thanh Hóa' },
+    { id: 'gai', tab: 'Tiệc nhà gái', title: 'Bữa cơm thân mật',
+      time: '16 giờ 30', d: '16', m: '01', y: '27', dow: 'Thứ Bảy', lunar: 'Tức ngày 09 tháng 12 năm Bính Ngọ',
+      place: 'Tư gia nhà gái', addr: 'SN 10A – 707 Lý Bôn<br>Phường Trần Lãm, tỉnh Hưng Yên', fam: 'Ông Lê Minh Diên<br>Bà Trần Thị Lan', map: '707 Lý Bôn, Phường Trần Lãm, Hưng Yên' }
+  ],
+  /* ----- TIMELINE: icon có sẵn: gift, car, home, glass, camera, rings ----- */
+  timeline: {
+    sub: 'Lễ Vu Quy & Thành Hôn<br>Chủ Nhật, 17.01.2027<small>Tức ngày 10 tháng 12 năm Bính Ngọ</small>',
+    photo: 'album/timeline.jpg',   // ảnh nền (để '' nếu không dùng)
+    items: [
+      { t: '06:05', text: 'Lễ Ăn hỏi và Lễ\u00a0Vu\u00a0Quy', icon: 'gift' },
+      { t: '07:35', text: 'Đón dâu về tư\u00a0gia nhà\u00a0trai', icon: 'car' },
+      { t: '10:30', text: 'Lễ Thành Hôn', icon: 'rings' },
+      { t: 'Sau đó', text: 'Khai tiệc', icon: 'glass' }
+    ]
+  },
+  /* ----- ẢNH: bỏ file vào thư mục /ren/img/album/ rồi đổi tên ở đây, cả hai mẫu cùng đổi.
+     Mỗi ảnh có 3 file: TÊN.jpg (khung 4:5), TÊN-s.jpg (nhỏ), TÊN-l.jpg (nguyên ảnh, khi xem lớn) ----- */
+  photoDir: '/ren/img/',
+  cover: ['album/cover.jpg'],                             // ảnh khung vòm đầu thiệp
+  photos: ['album/05049.jpg', 'album/04755.jpg', 'album/05377.jpg',                            // dải 3 ảnh
+    'album/04568.jpg', 'album/vows.jpg', 'album/05205.jpg', 'album/05731.jpg'],                // lưới 4 ảnh
+  album: ['album/memorios 01.jpg', 'album/04486.jpg', 'album/memorios 02.jpg', 'album/05646.jpg', 'album/memorios 03.jpg'],  // phần "Chạm vào ảnh để xem lớn": 5 ảnh
+  swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
+  rsvpText: 'Bạn vui lòng xác nhận tham dự giúp gia đình trước ngày 10/01/2027 nhé.',
+  thanks: 'Sự hiện diện của Quý vị là niềm vinh hạnh cho gia đình chúng tôi!',
+  /* Chúc phúc online: điền ngân hàng + số tài khoản và/hoặc đặt ảnh QR vào thư mục img (qr-codau.png, qr-chure.png). Chưa điền thì phần này tự ẩn */
+  gift: {
+    title: 'Chúc phúc online',
+    text: 'Nếu chưa thể đến chung vui, bạn có thể gửi lời chúc và mừng cưới tới hai bạn qua mã QR dưới đây. Xin chân thành cảm ơn!',
+    cards: [
+      { who: 'CÔ DÂU', name: 'Thu Thảo', bank: 'BIDV · CN Hồng Hà PGD Tam Trinh', acc: '1990609681', qr: 'qr-codau' },
+      { who: 'CHÚ RỂ', name: 'Đức Anh', bank: 'Vietcombank', acc: '0541000315175', qr: 'qr-chure' } 
+    ]
+  },
+  /* Lời chúc + danh sách xác nhận: dán địa chỉ Google Apps Script (xem file HUONG-DAN-LOI-CHUC.md). Để trống thì phần Gửi lời chúc tự ẩn */
+  wishApi: 'https://script.google.com/macros/s/AKfycby_zro5F6q34JmiJXBDIfQl-aGM8v9Uyi_AobigQjpRvz1QgO8a7avg9xT893ysiSCa/exec',
+  zalo: '',                                     // số Zalo nhận phản hồi, ví dụ 0912345678 (để trống nếu chưa có)
+  music: '/nhac/thiep.mp3',   // đã cắt sẵn từ giây 15 của wedding.mp3 và nén nhẹ. Đổi bài: thay file này (hoặc sửa thẻ <audio> trong hai file index.html)
+  sealY: 52,       // vị trí con dấu theo % chiều cao màn hình (đỉnh chữ V của nắp thư). Khi dùng ảnh phong thư riêng, chỉnh số này cho khớp
+  vTopY: 24        // % chiều cao nơi hai cạnh nắp thư chạm mép màn hình (để vẽ ánh sáng chạy dọc mép)
+};
+/* ========================================= */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var guest = (q.get('khach') || q.get('k') || '').trim();
+
+  $('n1').textContent = C.n1; $('n2').textContent = C.n2;
+  $('dateBig').textContent = C.dateBig; $('dateSmall').textContent = C.dateEnd;
+  $('introText').textContent = C.intro; $('quoteText').textContent = C.quote;
+  $('rsvpText').textContent = C.rsvpText;
+  $('sign').textContent = C.n1 + ' & ' + C.n2; $('thanks').textContent = C.thanks;
+  document.title = 'Thiệp cưới ' + C.n1 + ' & ' + C.n2;
+  if (guest) {
+    var g = $('guestLine'); g.hidden = false;
+    g.textContent = 'Trân trọng kính mời';
+    var b = document.createElement('b'); b.textContent = guest; g.appendChild(b);
+  }
+
+  /* ảnh khung vòm đầu thiệp (C.cover) */
+  (function () {
+    var sec = $('photoSec'), figs = [];
+    (C.cover || []).forEach(function (n, i) {
+      var im = new Image(); im.alt = C.n1 + ' & ' + C.n2; im.decoding = 'async';
+      im.onload = function () {
+        var f = document.createElement('figure'), w = document.createElement('div'); f.className = 'arch rv'; w.className = 'arch-in'; w.appendChild(im); f.appendChild(w); figs[i] = f;
+        sec.innerHTML = ''; figs.forEach(function (x) { if (x) sec.appendChild(x); }); sec.hidden = false;
+        if (typeof io !== 'undefined' && io) sec.querySelectorAll('.rv').forEach(function (el) { io.observe(el); }); else sec.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
+      };
+      Thiep.afterMusic(function () { im.src = C.photoDir + n; });
+    });
+  })();
+
+  /* tiệc hai nhà: tab + thẻ thông tin */
+  (function () {
+    var tabs = $('partyTabs'), box = $('partyPanels'), h = '', p = '';
+    C.parties.forEach(function (x) {
+      var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.map);
+      h += '<button type="button" role="tab" class="ptab" id="pt-' + x.id + '" aria-controls="pp-' + x.id + '" data-id="' + x.id + '">' + x.tab + '<small>' + x.d + '.' + x.m + '</small></button>';
+      p += '<div class="pp" role="tabpanel" id="pp-' + x.id + '" aria-labelledby="pt-' + x.id + '">' +
+        '<h3 class="pp-title">' + x.title + '</h3>' +
+        '<div class="pd"><span class="pd-s">' + x.time + '</span><span class="pd-c"><b>' + x.d + '</b><b>' + x.m + '</b><b>' + x.y + '</b></span><span class="pd-s">' + x.dow + '</span></div>' +
+        '<p class="pp-lunar">(' + x.lunar + ')</p>' +
+        '<span class="slot pp-ill" data-ill="venue"><svg viewBox="0 0 200 110"><use href="#i-venue"/></svg></span>' +
+        '<p class="kicker small pp-k">Địa điểm</p><h4 class="pp-place">' + x.place + '</h4><p class="addr pp-addr">' + x.addr + '<span class="fam">' + x.fam + '</span></p>' +
+        '<div class="pp-btn"><a class="pill" target="_blank" rel="noopener" href="' + url + '"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>Chỉ đường</a>' +
+        '<button type="button" class="pill go-rsvp">Xác nhận tham dự</button></div></div>';
+    });
+    tabs.innerHTML = h; box.innerHTML = p;
+    var bs = [].slice.call(tabs.children), ps = [].slice.call(box.children);
+    function pick(id, focus) {
+      bs.forEach(function (b, i) {
+        var on = b.getAttribute('data-id') === id;
+        b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+        ps[i].classList.toggle('on', on); if (on && focus) b.focus();
+      });
+    }
+    bs.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b.getAttribute('data-id')); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pick(bs[(i + 1) % bs.length].getAttribute('data-id'), true); } });
+    });
+    pick(C.partyOpen && $('pt-' + C.partyOpen) ? C.partyOpen : C.parties[0].id);
+    box.addEventListener('click', function (e) { if (e.target.closest('.go-rsvp')) document.querySelector('.rsvp').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  })();
+
+  /* Timeline */
+  (function () {
+    var I = {
+      gift: '<path d="M6 17h28v17H6zM4 11h32v6H4zM20 11v23M20 11c-3-7-11-7-10-2 .5 2 5 2 10 2zM20 11c3-7 11-7 10-2-.5 2-5 2-10 2z"/>',
+      car: '<path d="M5 27v-6l4-2 4-7h13l5 7 4 2v6h-4M13 27h13M5 27h2M13 19h16M20 12v7"/><circle cx="10" cy="28" r="3"/><circle cx="29" cy="28" r="3"/><path d="M20 8c-4-3-2-5 0-3 2-2 4 0 0 3z"/>',
+      home: '<path d="M5 19L20 7l15 12M9 17v17h22V17"/><path d="M20 30c-9-6-5-11 0-7 5-4 9 1 0 7z"/>',
+      glass: '<path d="M7 9l10-2 2 9a5 5 0 0 1-10 2zM15 21l3 11M13 33l9-2M33 9L23 7l-2 9a5 5 0 0 0 10 2zM25 21l-3 11M27 33l-9-2M20 1v3M14 2l1 2M26 2l-1 2"/>',
+      camera: '<path d="M5 13h7l3-4h10l3 4h7v19H5z"/><circle cx="20" cy="22" r="6"/>',
+      rings: '<circle cx="15" cy="24" r="9"/><circle cx="25" cy="24" r="9"/><path d="M15 15l-3-5 3-3 3 3z"/>'
+    }, T = C.timeline;
+    $('tlineSub').innerHTML = T.sub;
+    $('tlineList').innerHTML = T.items.map(function (x) {
+      return '<li class="ti rv"><span class="ti-ic"><svg viewBox="0 0 40 40" aria-hidden="true">' + (I[x.icon] || I.rings) + '</svg></span><div class="ti-b"><p class="ti-t"><i></i><b>' + x.t + '</b></p><p class="ti-x">' + x.text + '</p></div></li>';
+    }).join('');
+    if (T.photo) { $('tlineBg').style.backgroundImage = 'url(' + C.photoDir + T.photo + ')'; $('tlineSec').classList.add('has-photo'); }
+  })();
+$('swatches').innerHTML = C.swatches.map(function (c, i) { return ''; }).join('');
+(function () {
+var dance = $('dance');
+$('swatches').addEventListener('click', function (e) {
+var b = e.target.closest('.sw'); if (!b) return;
+document.querySelectorAll('#swatches .sw').forEach(function (x) { x.classList.remove('on'); });
+b.classList.add('on');
+dance.style.setProperty('--gown', b.dataset.c); dance.style.setProperty('--suit', b.dataset.c);
+});
+/* video người thật (tùy chọn): đặt dress-1.mp4 … dress-5.mp4 (theo thứ tự màu) hoặc dress.mp4 vào thư mục img */
+var base = document.body.getAttribute('data-img') || '', vid = $('dvid'), map = {}, def = null, cur = -1;
+vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', '');
+function probe(url, ok) { fetch(url, { method: 'HEAD' }).then(function (r) { if (r.ok && /video|octet/.test(r.headers.get('content-type') || 'video')) ok(url); }).catch(function () {}); }
+var near = !('IntersectionObserver' in window);
+function show(i, force) {
+var u = map[i] || def; if ((!near && !force) || !u || u === cur) return; cur = u;
+vid.style.opacity = 0;
+setTimeout(function () {
+vid.src = u;
+vid.load();
+var p = vid.play();
+if (p && p.catch) p.catch(function () {});
+vid.style.opacity = 1;
+}, 150);
+}
+var sel = 0;
+function probeAll() {
+C.swatches.forEach(function (c, i) { probe(base + 'dress-' + (i + 1) + '.mp4', function (u) { map[i] = u; if (!def) def = u; dance.classList.add('vid'); if (Object.keys(map).length > 1) dance.classList.add('multi'); show(sel); }); });
+probe(base + 'dress.mp4', function (u) { def = u; dance.classList.add('vid'); show(sel); });
+}
+if (near) probeAll();
+else { var pre = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { pre.disconnect(); near = true; probeAll(); } }, { rootMargin: '900px 0px' }); pre.observe(dance); }
+$('swatches').addEventListener('click', function (e) {
+var b = e.target.closest('.sw'); if (!b) return;
+sel = [].indexOf.call(b.parentNode.children, b);
+if (!near) { near = true; probeAll(); }
+show(sel, true);
+});
+if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (!dance.classList.contains('vid') || !vid.src) return; if (x.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); }); }, { threshold: .2 }).observe(dance);
+var a = $('bgm');
+a.addEventListener('pause', function () { dance.classList.add('still'); });
+a.addEventListener('play', function () { dance.classList.remove('still'); });
+})();
+/* ----- ảnh thay thế: tự bật khi file tồn tại trong thư mục img/ ----- /
+var base = document.body.getAttribute('data-img') || '/ren/img/', exts = ['webp', 'png', 'jpg'];
+function find(name, ok) {
+(function next(i) {
+if (i >= exts.length) return;
+var im = new Image();
+im.onload = function () { ok(im.src); };
+im.onerror = function () { next(i + 1); };
+im.src = base + name + '.' + exts[i];
+})(0);
+}
+function near(el, f) {
+if (!('IntersectionObserver' in window)) return Thiep.afterMusic(f);
+var o = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { o.disconnect(); f(); } }, { rootMargin: '900px 0px' });
+Thiep.onOpen(function () { Thiep.afterMusic(function () { o.observe(el); }); });
+}
+var root = document.documentElement;
+find('envelope', function (u) { root.style.setProperty('--img-envelope', 'url(' + u + ')'); root.classList.add('img-envelope'); });
+find('seal', function (u) { $('sealImg').src = u; $('sealImg').hidden = false; root.classList.add('img-seal'); });
+Thiep.afterMusic(function () {
+find('paper', function (u) { $('paperImg').src = u; root.style.setProperty('--img-paper', 'url(' + u + ')'); root.classList.add('img-paper'); });
+find('frame-side', function (u) { $('sideImgL').src = u; $('sideImgR').src = u; root.classList.add('img-side'); });
+find('frame-top', function (u) { $('frTopImg').src = u; root.classList.add('img-frtop'); });
+find('frame-bottom', function (u) { $('frBottomImg').src = u; root.classList.add('img-frbottom'); });
+});
+/ tranh minh họa chỉ tải khi khách lướt gần tới /
+document.querySelectorAll('.slot').forEach(function (sl) {
+var n = sl.getAttribute('data-ill');
+near(sl, function () { find('ill-' + n, function (u) {
+var im = document.createElement('img'); im.alt = ''; im.src = u; sl.appendChild(im); sl.classList.add('img'); root.classList.add('img-' + n);
+}); });
+});
+/ vị trí dấu + đường ánh sáng chạy dọc mép nắp thư */
+document.querySelector('.envelope').style.setProperty('--seal-y', C.sealY + '%');
+document.querySelector('.envelope').style.setProperty('--vt', C.vTopY + '%');
+var vp = '0,' + C.vTopY + ' 50,' + C.sealY + ' 100,' + C.vTopY;
+$('vedgeLine').setAttribute('points', vp); $('vedgeGlow').setAttribute('points', vp);
+function edgeLen() {
+var w = innerWidth, h = innerHeight, a = C.vTopY / 100 * h, t = C.sealY / 100 * h;
+var len = 2 * Math.sqrt(Math.pow(w / 2, 2) + Math.pow(t - a, 2));
+var v = $('vedge'); v.style.setProperty('--len', Math.round(len) + 'px'); v.style.setProperty('--dash', Math.round(len * .2) + 'px');
+}
+edgeLen(); addEventListener('resize', edgeLen);
+/* đếm ngược */
+var target = new Date(C.date).getTime();
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+var cdEls = null;
+function tick() {
+var d = Math.max(0, target - Date.now()), s = Math.floor(d / 1000);
+var vals = [String(Math.floor(s / 86400)), pad(Math.floor(s % 86400 / 3600)), pad(Math.floor(s % 3600 / 60)), pad(s % 60)];
+if (!cdEls) {
+var lb = ['Ngày', 'Giờ', 'Phút', 'Giây'];
+$('cd').innerHTML = vals.map(function (v, i) { return '' + v + '' + lb[i] + ''; }).join('');
+cdEls = $('cd').querySelectorAll('b'); return;
+}
+vals.forEach(function (v, i) {
+if (cdEls[i].textContent !== v) { cdEls[i].textContent = v; cdEls[i].classList.remove('flip'); void cdEls[i].offsetWidth; cdEls[i].classList.add('flip'); }
+});
+}
+tick(); setInterval(tick, 1000);
+/* hiện dần khi cuộn */
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+}, { threshold: .18, rootMargin: '0px 0px -6% 0px' }) : null;
+function watch() { document.querySelectorAll('.rv').forEach(function (el, i) {
+if (!io) { el.classList.add('on'); return; }
+if (el.closest('.cover')) { setTimeout(function () { el.classList.add('on'); }, 1500 + i * 420); } else io.observe(el);
+}); }
+/* phong thư và nhạc: xem đoạn script ngay trong index.html */
+Thiep.onOpen(watch);
+/* RSVP: tạo lời nhắn, sao chép + mở Zalo */
+$('rsvpForm').addEventListener('submit', function (e) {
+e.preventDefault();
+var name = $('rName').value.trim(), yes = document.querySelector('input[name=ans]:checked').value === 'yes';
+var msg = 'Xin chào ' + C.n1 + ' &
+' + C.n2 + '! Mình là ' + name + ' – ' + (yes ? 'mình xác nhận sẽ đến dự lễ cưới của hai bạn.' : 'rất tiếc mình không thể đến dự, chúc hai bạn trăm năm hạnh phúc.');
+var st = $('rStatus');
+function done(copied) {
+st.textContent = C.wishApi ? 'Cảm ơn bạn đã xác nhận! Gia đình rất mong được đón bạn ♡' : copied ? 'Đã sao chép lời xác nhận – bạn dán gửi vào Zalo nhé ♡' : 'Bạn hãy gửi lời xác nhận này qua Zalo nhé ♡';
+if (yes && window.fxBurst) { var r = document.querySelector('.send').getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top); }
+if (C.zalo) window.open('zalo.me' + C.zalo.replace(/\D/g, ''), '_blank');
+}
+if (C.wishApi) done(false);
+else if (window.fxCopy) fxCopy(msg, done);
+else done(false);
+});
+Thiep.ready = true;
+})();
