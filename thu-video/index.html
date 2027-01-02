@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#e6e2db">
 <title>Dress Code (trang thử)</title>
-<!-- Trang thử riêng: phần Dress Code bằng ảnh động, không có video. Xóa cả thư mục thu-video khi không cần nữa. -->
+<!-- Trang thử riêng: phần Dress Code vẽ từng khung hình theo đồng hồ, không có video. Xóa cả thư mục thu-video khi không cần nữa. -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ren-trang/ren-trang.css?v=4">
@@ -30,24 +30,14 @@ html{--img-paper:url(/ren-trang/img/paper.webp)}
     <div class="swatches rv on" id="swatches"></div>
   </section>
 </main>
+<script src="/thu-video/nhay.js?v=3"></script>
 <script>
 (function () {
-  var box = document.getElementById('dbox'), sw = document.getElementById('swatches'), cur = -1;
-  function pic(src) { var im = new Image(); im.className = 'dimg'; im.alt = ''; im.src = src; return im; }
+  var sw = document.getElementById('swatches'), cur = -1, dance = DressDance(document.getElementById('dbox'));
   function show(i) {
     if (i === cur) return; cur = i;
     [].forEach.call(sw.children, function (b, n) { b.classList.toggle('on', n === i); });
-    var name = '/thu-video/dress-' + (i + 1), still = pic(name + '-tinh.webp');
-    still.onload = function () {
-      if (i !== cur) return;
-      box.innerHTML = ''; box.appendChild(still);
-      var mov = pic(name + '-dong.webp');
-      mov.onload = function () {
-        if (i !== cur) return;
-        mov.classList.add('dtop'); box.appendChild(mov);
-        setTimeout(function () { if (mov.parentNode === box) { mov.classList.remove('dtop'); if (still.parentNode === box) box.removeChild(still); } }, 300);
-      };
-    };
+    dance('/thu-video/dress-' + (i + 1));
   }
   ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'].forEach(function (c, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = c; b.setAttribute('aria-label', 'Màu ' + (i + 1));
