@@ -6,7 +6,7 @@ var q=new URLSearchParams(location.search),H=+(q.get('h')||840),list=(q.get('v')
 function L(s){log.textContent+=s+'\n'}
 var stub='<script>(function(){var f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf("script.google.com")>-1){parent.L("SHEET(stub) "+((o&&o.body)||"GET"));return Promise.resolve(new Response(\'{"ok":true,"wishes":[]}\'))}return f.apply(this,arguments)};addEventListener("error",function(e){if(e.message)parent.L("ERR "+e.message)});window.open=function(){return null}})()<\/script>';
 list.forEach(function(x){var p=x.split(':'),i=document.createElement('iframe');i.width=p[1];i.height=H;i.title=x;f.appendChild(i);fr.push(i);
- fetch('/'+p[0]+'/index.html').then(function(r){return r.text()}).then(function(t){var d=i.contentDocument;d.open();d.write(t.replace('<head>','<head>'+stub));d.close()})});
+ fetch('/'+p[0]+'/index.html').then(function(r){return r.text()}).then(function(t){var d=i.contentDocument;d.open();d.write(t.replace('<head>','<head>'+stub).replace('<script src="/ren/sections.js">',(q.get('n')?'<script>C.album=C.album.concat(C.album,C.album)<\/script>':'')+'<script src="/ren/sections.js">'));d.close()})});
 function all(fn){fr.forEach(function(i){try{fn(i.contentWindow,i.contentDocument,i)}catch(e){L('X '+i.title+' '+e.message)}})}
 function B(n,fn){var b=document.createElement('button');b.textContent=n;b.onclick=fn;bar.appendChild(b)}
 B('Mở',function(){all(function(w,d){d.getElementById('skip').click();d.documentElement.style.scrollBehavior='auto';setTimeout(function(){w.dispatchEvent(new Event('wheel'))},300)})});
@@ -20,7 +20,6 @@ B('Tim',function(){all(function(w,d){d.getElementById('alLike').click()})});
 B('Xem lớn',function(){all(function(w,d){d.querySelector('.al-sl.on').click()})});
 B('Lớn sau',function(){all(function(w,d){d.getElementById('lbxNext').click()})});
 B('Đóng',function(){all(function(w,d){d.getElementById('lbxClose').click()})});
-B('9 ảnh',function(){all(function(w){});});
 B('Đo',function(){log.textContent='';all(function(w,d,i){var W=d.documentElement.clientWidth,bad=[];
  d.querySelectorAll('#partySec *,#tlineSec *,#albumSec *').forEach(function(e){if(e.closest('.al-thumbs')&&!e.classList.contains('al-thumbs'))return;var r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>W+1))bad.push(e.className+' '+Math.round(r.left)+'-'+Math.round(r.right))});
  var side=d.querySelector('.side-l').getBoundingClientRect(),clip=[];d.querySelectorAll('.ptab,.pp.on p,.pp.on h3,.pp.on h4,.pp.on .pill,.pd,.ti,.tline-sub,.al-stage').forEach(function(e){if(e.scrollWidth>e.clientWidth+1)clip.push(e.className+' '+e.scrollWidth+'>'+e.clientWidth)});
