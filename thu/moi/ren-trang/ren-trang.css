@@ -237,4 +237,4 @@ html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env
 .dance.vid:not(.multi) .dhint{display:none}
 
 /* nền ngoài khung thiệp (màn hình rộng) cùng tông với giấy thiệp */
-html.img-paper body{background:var(--img-paper) center/cover fixed}
+html.img-paper body{background:#f6f1e9 var(--img-paper) center/cover fixed}

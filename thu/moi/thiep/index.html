@@ -47,6 +47,10 @@
         </button>
       </div>
     </section>
+    <script>
+      /* khách chạm hoặc vuốt khi file chính chưa tải xong: ghi lại, tải xong sẽ tự mở */
+      (function () { var c = document.getElementById('cover'), f = function () { window.chamSom = true; }; ['click', 'touchmove'].forEach(function (n) { c.addEventListener(n, f, { passive: true }); }); })();
+    </script>
     <div class="letter-glow" id="letter-glow" aria-hidden="true"></div>
     <article id="letter" hidden>
       <div class="letter-photo" id="hero-photo"><img id="hero-image" alt="Ảnh cưới"></div>

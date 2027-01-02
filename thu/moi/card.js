@@ -1453,6 +1453,7 @@ async function initialize() {
     }
     render();
     playMusic();
+    if (window.chamSom && !get('open-button').classList.contains('opened')) get('open-button').click();
     return;
   }
   if (coupleDraft) model = { ...defaults, ...coupleData };
