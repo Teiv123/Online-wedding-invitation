@@ -12,6 +12,10 @@
       "destination": "/thu-goc-anh/index.html"
     },
     {
+      "source": "/thu-nut",
+      "destination": "/thu-nut/index.html"
+    },
+    {
       "source": "/thu-video",
       "destination": "/thu-video/index.html"
     },
