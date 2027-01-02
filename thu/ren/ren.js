@@ -21,9 +21,9 @@ var C = {
     sub: 'Lễ Vu Quy · Chủ Nhật, 17.01.2027<small>6 giờ 00 tại tư gia nhà gái<br>Tức ngày 10 tháng 12 năm Bính Ngọ</small>',
     photo: 'couple.jpg',   // ảnh nền (để '' nếu không dùng)
     items: [
-      { t: '6h05', text: 'Nhà trai đến nhà gái làm lễ xin dâu', icon: 'gift' },
-      { t: '7h35', text: 'Cô dâu theo chồng về nhà trai', icon: 'car' },
-      { t: '10h30', text: 'Đoàn đón dâu về đến nhà trai', icon: 'home' },
+      { t: '6h05', text: 'Nhà trai đến nhà gái làm lễ\u00a0xin\u00a0dâu', icon: 'gift' },
+      { t: '7h35', text: 'Cô dâu theo chồng về\u00a0nhà\u00a0trai', icon: 'car' },
+      { t: '10h30', text: 'Đoàn đón dâu về đến\u00a0nhà\u00a0trai', icon: 'home' },
       { t: 'Sau đó', text: 'Khai tiệc', icon: 'glass' }
     ]
   },
