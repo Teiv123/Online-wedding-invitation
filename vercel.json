@@ -4,6 +4,14 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/thu-goc",
+      "destination": "/thu-goc/index.html"
+    },
+    {
+      "source": "/thu-goc-anh",
+      "destination": "/thu-goc-anh/index.html"
+    },
+    {
       "source": "/thu-video",
       "destination": "/thu-video/index.html"
     },
