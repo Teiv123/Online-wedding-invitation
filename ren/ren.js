@@ -31,7 +31,8 @@ var C = {
      Từ 6 ảnh: thêm dải 3 ảnh phía trên. Từ 9 ảnh: thêm lưới 4 ảnh ----- */
   photoDir: '/ren/img/',
   cover: ['couple.jpg'],                                  // ảnh khung vòm đầu thiệp
-  album: ['album/04486.jpg', 'couple-2.jpg', 'couple-3.jpg', 'album/04461.jpg', 'album/vows.jpg', 'album/04568.jpg', 'album/04755.jpg', 'couple.jpg', 'album/04463.jpg'],  // ảnh trong mục Our Memories
+  album: ['album/04486.jpg', 'couple-2.jpg', 'couple-3.jpg', 'album/04461.jpg', 'album/vows.jpg', 'album/04568.jpg', 'album/04755.jpg', 'couple.jpg', 'album/04463.jpg',
+    'album/05049.jpg', 'album/05377.jpg', 'album/05646.jpg', 'album/04892.jpg', 'album/05205.jpg', 'album/05386.jpg', 'album/05800.jpg', 'album/05092.jpg', 'album/05421.jpg', 'album/05731.jpg', 'album/05444.jpg', 'album/05135.jpg', 'album/05466.jpg', 'album/05560.jpg', 'album/05409.jpg', 'album/05816.jpg', 'album/05302.jpg', 'album/05181.jpg', 'album/05275.jpg', 'album/05232.jpg', 'album/05295.jpg', 'album/05282.jpg'],  // ảnh trong mục Our Memories
   dressTitle: 'GỢI Ý DRESS CODE',
   dressText: 'Chúng mình rất vui nếu bạn mặc tông màu kem, vàng champagne, xanh xám nhạt hoặc xanh navy.',
   swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
