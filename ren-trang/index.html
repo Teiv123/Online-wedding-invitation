@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/ren-trang/ren-trang.css">
-<link rel="stylesheet" href="/ren/fx.css">
+<link rel="stylesheet" href="/ren-trang/ren-trang.css?v=3">
+<link rel="stylesheet" href="/ren/fx.css?v=3">
 </head>
 <body class="locked" data-img="/ren-trang/img/">
 
@@ -170,7 +170,7 @@
     var i = 0, n = 0;
     (function next() {
       if (i >= list.length) return;
-      var s = d.createElement('script'); s.src = list[i] + (n ? '?r=' + n : '');
+      var s = d.createElement('script'); s.src = list[i] + (n ? '&r=' + n : '');
       s.onload = function () { i++; n = 0; next(); };
       s.onerror = function () { if (++n > 4) { i++; n = 0; } setTimeout(next, 700 * n); };
       d.body.appendChild(s);
@@ -360,6 +360,6 @@
 </div>
 <canvas id="fxc" aria-hidden="true"></canvas>
 <button class="autobtn" id="autoBtn" type="button" aria-label="Tự cuộn xuống" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<script>Thiep.load(['/ren/ren.js', '/ren/sections.js', '/ren/fx.js', '/ren/wish.js']);</script>
+<script>Thiep.load(['/ren/ren.js?v=3', '/ren/sections.js?v=3', '/ren/fx.js?v=3', '/ren/wish.js?v=3']);</script>
 </body>
 </html>

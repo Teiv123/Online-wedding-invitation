@@ -229,6 +229,10 @@ html.img-envelope .envelope.fast .env-flap,html.img-envelope .envelope.fast .env
 .dvid{display:none;position:absolute;z-index:0;top:0;left:0;width:120px;height:160px;opacity:.01;pointer-events:none}
 .dcv{display:none;position:relative;z-index:1;width:100%;height:auto;transition:opacity .2s ease}
 .dance.vid .dvid,.dance.vid .dcv{display:block}
+/* hiện thẳng video khi trình duyệt không vẽ được sang .dcv; viền mờ là lớp phủ .dveil màu giấy thiệp */
+.dveil{display:none;position:absolute;z-index:3;top:0;left:0;width:100%;padding-top:133.34%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(248,243,235,0) 58%,rgb(248,243,235) 100%)}
+.dance.vid.raw .dvid{z-index:2;width:100%;height:auto;opacity:1}
+.dance.vid.raw .dveil{display:block}
 .dance.vid .dsvg{display:none}
 
 .addr .fam{display:block;margin-top:8px;font-size:.86em;opacity:.78;letter-spacing:.02em}
