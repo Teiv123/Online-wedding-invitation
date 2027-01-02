@@ -4,6 +4,10 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/thu-video",
+      "destination": "/thu-video/index.html"
+    },
+    {
       "source": "/thiep",
       "destination": "/thiep/index.html"
     },
