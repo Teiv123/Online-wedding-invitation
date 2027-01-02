@@ -146,107 +146,38 @@ var C = {
       dance.style.setProperty('--gown', b.dataset.c); dance.style.setProperty('--suit', b.dataset.c);
     });
     /* video người thật (tùy chọn): đặt dress-1.mp4 … dress-5.mp4 (theo thứ tự màu) hoặc dress.mp4 vào thư mục img,
-       kèm ảnh tĩnh cùng tên đuôi .jpg (khung hình đầu của video). Thứ tự hiển thị:
-       1. ảnh tĩnh hiện ngay;
-       2. video chạy ngầm và được vẽ lên <canvas> (Safari iPhone làm lệch hình nếu đặt viền mờ thẳng lên video);
-       3. trình duyệt nào không vẽ được như vậy (một số lần mở trong Zalo, Messenger) thì hiện thẳng video, viền mờ là lớp phủ riêng;
-       4. bị chặn hẳn thì giữ ảnh tĩnh, lần chạm kế tiếp sẽ thử phát lại. */
-    var base = document.body.getAttribute('data-img') || '', vid = $('dvid'), cv = $('dcv');
-    if (!cv) { cv = document.createElement('canvas'); cv.id = 'dcv'; cv.className = 'dcv'; cv.width = 600; cv.height = 800; vid.parentNode.insertBefore(cv, vid.nextSibling); }
-    var ctx = cv.getContext && cv.getContext('2d');
-    if (ctx) (function () {
-      var W = cv.width, H = cv.height, map = {}, def = null, stills = {}, sel = 0, job = 0, url = '', seen = false, raf = 0, last = 0;
-      var drawn = false, raw = false, off = false, blankFrom = 0, timer = 0, tries = 0;
-      var fade = ctx.createRadialGradient(0, 0, .58, 0, 0, 1);
-      fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
-      var tiny = document.createElement('canvas'), tx; tiny.width = tiny.height = 4; tx = tiny.getContext('2d');
-      var veil = document.createElement('span'); veil.className = 'dveil'; cv.parentNode.insertBefore(veil, cv.nextSibling);
-
-      /* vẽ một khung hình rồi làm mờ dần bốn góc */
-      function paint(src, w, h) {
-        var k = Math.max(W / w, H / h);
-        ctx.clearRect(0, 0, W, H);
-        ctx.drawImage(src, (W - w * k) / 2, (H - h * k) / 2, w * k, h * k);
-        ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = fade;
-        ctx.setTransform(W * Math.SQRT1_2, 0, 0, H * Math.SQRT1_2, W / 2, H / 2); ctx.fillRect(-1, -1, 2, 2);
-        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
-      }
-      function still(u, ok) {
-        if (stills[u]) return ok(stills[u]);
-        var im = new Image();
-        im.onload = function () { stills[u] = im; ok(im); }; im.onerror = function () { ok(null); };
-        im.src = u.replace(/\.mp4$/, '.jpg');
-      }
-      /* video đã cho lấy hình ra chưa? thử trên một khung bé xíu, để ảnh tĩnh không bị xóa mất khi hình còn trống */
-      function ready() {
-        tx.clearRect(0, 0, 4, 4); tx.drawImage(vid, 0, 0, 4, 4);
-        var c = tx.getImageData(0, 0, 4, 4).data, i, a = 0, l = 0;
-        for (i = 0; i < c.length; i += 4) { a += c[i + 3]; l += c[i] + c[i + 1] + c[i + 2]; }
-        return a > 0 && l > 0;
-      }
-      function loop(t) {
-        raf = 0; if (off || raw || !seen || vid.paused) return;
-        raf = requestAnimationFrame(loop);
-        if (t - last < 30 || vid.readyState < 2 || !vid.videoWidth) return; last = t;
-        try {
-          if (!drawn && !ready()) { if (!blankFrom) blankFrom = t; else if (t - blankFrom > 1500) direct(); return; }
-          drawn = true; paint(vid, vid.videoWidth, vid.videoHeight);
-        } catch (e) { direct(); }
-      }
-      /* hiện thẳng video */
-      function direct() { if (raw || off) return; raw = true; dance.classList.add('raw'); play(); }
-      function play() {
-        if (off || !seen || !url || document.hidden) return;
-        var u = url, p; try { p = vid.play(); } catch (e) {}
-        if (p && p.catch) p.catch(function (e) {
-          if (u !== url || !e || e.name !== 'NotAllowedError') return;
-          /* bị từ chối khi chạy ngầm: thử hiện thẳng; vẫn bị từ chối: về ảnh tĩnh, chờ lần chạm */
-          if (!raw && tries++ < 2) direct(); else if (raw) { raw = false; dance.classList.remove('raw'); }
-        });
-        watch();
-      }
-      /* đã gọi phát mà mãi không có hình thì chuyển sang hiện thẳng video */
-      function watch() {
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          if (off || raw || drawn || !seen || document.hidden) return;
-          if (vid.readyState < 3 && !vid.paused) return watch();
-          if (!vid.paused && vid.currentTime > 0 && blankFrom) return watch();
-          if (tries++ < 2) direct();
-        }, 2500);
-      }
-      function show() {
-        var u = map[sel] || def; if (!u || u === url) return;
-        var n = ++job, first = !url; url = u; if (!first) { cv.style.opacity = 0; if (raw) vid.style.opacity = 0; }
-        setTimeout(function () {
-          still(u, function (im) {
-            if (n !== job) return;
-            vid.pause(); drawn = false; blankFrom = 0;
-            if (im) { paint(im, im.naturalWidth, im.naturalHeight); vid.poster = im.src; } else { ctx.clearRect(0, 0, W, H); vid.removeAttribute('poster'); }
-            dance.classList.add('vid'); cv.style.opacity = 1; vid.style.opacity = '';
-            if (!off) { vid.src = u; vid.load(); play(); }
-          });
-        }, first ? 0 : 200);
-      }
-      function probe(u, ok) { fetch(u, { method: 'HEAD' }).then(function (r) { if (r.ok && /video|octet/.test(r.headers.get('content-type') || 'video')) ok(u); }).catch(function () {}); }
-      function probeAll() {
-        C.swatches.forEach(function (c, i) { probe(base + 'dress-' + (i + 1) + '.mp4', function (u) { map[i] = u; if (!def) def = u; if (Object.keys(map).length > 1) dance.classList.add('multi'); if (i === sel) show(); else setTimeout(function () { if (!url) show(); still(u, function () {}); }, 1200); }); });
-        probe(base + 'dress.mp4', function (u) { def = u; show(); });
-      }
-
-      vid.muted = true; vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.setAttribute('webkit-playsinline', '');
-      vid.addEventListener('playing', function () { if (!raf) raf = requestAnimationFrame(loop); });
-      /* trình duyệt tự bật video toàn màn hình: thoát ra và chỉ dùng ảnh tĩnh */
-      vid.addEventListener('webkitbeginfullscreen', function () { try { vid.webkitExitFullscreen(); } catch (e) {} off = true; raw = false; dance.classList.remove('raw'); vid.pause(); });
-      /* bị chặn tự phát hoặc bị ngắt: lần chạm kế tiếp, hoặc khi quay lại trang, sẽ phát tiếp */
-      ['touchend', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (vid.paused) play(); }, true); });
-      document.addEventListener('visibilitychange', function () { if (vid.paused) play(); });
-      $('swatches').addEventListener('click', function (e) { var b = e.target.closest('.sw'); if (!b) return; sel = [].indexOf.call(b.parentNode.children, b); show(); });
-
-      if (!('IntersectionObserver' in window)) { seen = true; probeAll(); return; }
+       kèm ảnh cùng tên đuôi .jpg (khung hình đầu) để hiện trong lúc video đang tải.
+       Mỗi lần đổi màu tạo lại thẻ <video autoplay> hiện thẳng. Cách này đã thử chạy đúng trong Zalo trên iPhone;
+       vẽ video qua canvas thì bị đứng hình, đặt viền mờ lên video thì bị lệch khung. */
+    var base = document.body.getAttribute('data-img') || '', box = $('dbox'), map = {}, def = null, cur = '', sel = 0;
+    function probe(url, ok) { fetch(url, { method: 'HEAD' }).then(function (r) { if (r.ok && /video|octet/.test(r.headers.get('content-type') || 'video')) ok(url); }).catch(function () {}); }
+    function show() {
+      var u = map[sel] || def; if (!u || u === cur) return; cur = u;
+      var jpg = u.replace(/\.mp4$/, '.jpg'), im = new Image();
+      im.onload = im.onerror = function () {
+        if (u !== cur) return;
+        box.innerHTML = '<video class="dvid" src="' + u + '" poster="' + jpg + '" muted loop playsinline webkit-playsinline autoplay preload="auto" aria-hidden="true"></video><span class="dveil"></span>';
+        box.firstChild.muted = true; dance.classList.add('vid');
+      };
+      im.src = jpg;
+    }
+    /* trình duyệt tự phát nhờ autoplay; nếu vẫn đang dừng (vừa quay lại trang, máy tiết kiệm pin) thì gọi phát thêm */
+    function wake() {
+      var v = box.querySelector('video'), r = box.getBoundingClientRect();
+      if (!v || !v.paused || document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function probeAll() {
+      C.swatches.forEach(function (c, i) { probe(base + 'dress-' + (i + 1) + '.mp4', function (u) { map[i] = u; if (Object.keys(map).length > 1) dance.classList.add('multi'); if (i === sel) show(); }); });
+      probe(base + 'dress.mp4', function (u) { def = u; show(); });
+    }
+    $('swatches').addEventListener('click', function (e) { var b = e.target.closest('.sw'); if (!b) return; sel = [].indexOf.call(b.parentNode.children, b); show(); });
+    document.addEventListener('click', wake);
+    document.addEventListener('visibilitychange', wake);
+    if ('IntersectionObserver' in window) {
       var pre = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { pre.disconnect(); probeAll(); } }, { rootMargin: '900px 0px' }); pre.observe(dance);
-      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) play(); else vid.pause(); }, { threshold: .2 }).observe(dance);
-    })();
+      new IntersectionObserver(function () { setTimeout(wake, 800); }, { threshold: .2 }).observe(dance);
+    } else probeAll();
     var a = $('bgm');
     a.addEventListener('pause', function () { dance.classList.add('still'); });
     a.addEventListener('play', function () { dance.classList.remove('still'); });
