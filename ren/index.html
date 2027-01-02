@@ -24,10 +24,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/ren/ren.css?v=4">
-<link rel="stylesheet" href="/ren/fx.css?v=4">
+<link rel="stylesheet" href="/ren/ren.css?v=5">
+<link rel="stylesheet" href="/ren/fx.css?v=5">
 </head>
 <body class="locked" data-img="/ren/img/">
+<script src="/ren/mo-web.js?v=5"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -114,23 +115,26 @@
    nên dù mạng chậm hay một file bị lỗi thì khách vẫn mở, lướt và nghe nhạc được ===== */
 (function () {
   var d = document, root = d.documentElement, env = d.getElementById('envelope'), au = d.getElementById('bgm'), btn = d.getElementById('music');
-  var T = window.Thiep = { opened: false, ready: false }, cbs = [], want = false, tries = 0;
+  var T = window.Thiep = { opened: false, ready: false }, cbs = [], want = false, tries = 0, refused = false;
 
   /* ----- nhạc ----- */
   au.volume = .6;
   function live() { return !au.paused && !au.ended && au.readyState > 2; }
-  function paint() { btn.classList.toggle('paused', !want || au.paused); btn.classList.toggle('wait', want && !live()); }
+  function paint() { btn.classList.toggle('paused', !want || au.paused); btn.classList.toggle('wait', want && !live() && !refused); }
   function play() {
-    if (!want) return; var p;
+    if (!want || d.hidden) return; var p; refused = false;
     try { p = au.play(); } catch (e) {}
-    if (p && p.then) p.then(paint, paint);
+    if (p && p.then) p.then(paint, function (e) { refused = !!e && e.name === 'NotAllowedError'; paint(); });
     paint();
   }
   /* bị trình duyệt chặn, bị cuộc gọi hay ứng dụng khác ngắt: lần chạm kế tiếp ở bất cứ đâu sẽ bật lại */
   function again(e) { if (want && au.paused && !(btn.contains(e.target))) play(); }
   ['touchend', 'click', 'keydown'].forEach(function (n) { d.addEventListener(n, again, true); });
+  /* khách thoát trình duyệt, khóa máy, chuyển ứng dụng hay chuyển tab: tắt nhạc. Quay lại thì phát tiếp nếu trước đó đang bật */
+  function away() { if (!au.paused) au.pause(); paint(); }
   function back() { if (!d.hidden && want && au.paused) play(); }
-  d.addEventListener('visibilitychange', back); window.addEventListener('pageshow', back); window.addEventListener('focus', back);
+  window.addEventListener('pagehide', away); au.addEventListener('play', function () { if (d.hidden) away(); });
+  d.addEventListener('visibilitychange', function () { if (d.hidden) away(); else back(); }); window.addEventListener('pageshow', back); window.addEventListener('focus', back);
   ['play', 'playing', 'pause', 'waiting', 'canplay', 'timeupdate'].forEach(function (n) { au.addEventListener(n, paint); });
   au.addEventListener('playing', function () { tries = 0; });
   au.addEventListener('error', function () { if (tries++ < 6) setTimeout(function () { var t = au.currentTime || 0; au.load(); if (t) try { au.currentTime = t; } catch (e) {} play(); }, 900 * tries); });
@@ -359,6 +363,6 @@
 </div>
 <canvas id="fxc" aria-hidden="true"></canvas>
 <button class="autobtn" id="autoBtn" type="button" aria-label="Tự cuộn xuống" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<script>Thiep.load(['/ren/ren.js?v=4', '/ren/sections.js?v=4', '/ren/fx.js?v=4', '/ren/wish.js?v=4']);</script>
+<script>Thiep.load(['/ren/ren.js?v=5', '/ren/sections.js?v=5', '/ren/fx.js?v=5', '/ren/wish.js?v=5']);</script>
 </body>
 </html>
