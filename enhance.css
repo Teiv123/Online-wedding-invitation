@@ -4,7 +4,7 @@
 .full-red .cover::before{opacity:.35;mix-blend-mode:soft-light}
 
 /* lớp trang trí */
-.deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+.deco{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
 .full-red .deco{display:block}
 .deco i{position:absolute;display:block;background:center/contain no-repeat}
 .deco .waves{left:0;right:0;bottom:0;height:34%;background:url(/deco/seigaiha.svg) 0 0/64px 32px;-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent);opacity:.85;animation:waves 38s linear infinite}
@@ -57,6 +57,7 @@
 .music-toggle #music-action{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .music-toggle span:first-child{font-size:1.35rem!important;display:block;animation:spin 5s linear infinite}
 .music-toggle.paused span:first-child{animation-play-state:paused;opacity:.6}
+.music-toggle.wait span:first-child{animation-duration:1.2s;opacity:.6}
 @keyframes spin{to{transform:rotate(360deg)}}
 .music-toggle.paused::after{content:"";position:absolute;width:62%;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
 

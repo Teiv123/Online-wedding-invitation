@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var A = (C.album || []).map(function (n) { return n.indexOf('/') > -1 ? n : C.photoDir + n; }), N = A.length, sec = $('albumSec');
+  var A = (C.album || []).map(function (n) { return /^(\/|https?:)/.test(n) ? n : C.photoDir + n; }), N = A.length, sec = $('albumSec');
+  /* ảnh trong thư mục album/ có thêm bản nhỏ (-s) cho hàng ảnh nhỏ và bản nguyên khung (-l) khi xem lớn */
+  function ver(u, v) { return u.indexOf('/album/') > -1 ? u.replace(/\.jpg$/, '-' + v + '.jpg') : u; }
   if (!N || !sec) return; sec.hidden = false;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var alt = function (i) { return C.n1 + ' & ' + C.n2 + ' · ảnh ' + (i + 1); };
@@ -30,7 +32,7 @@
   var ths = [];
   if (N > 1) A.forEach(function (u, i) {
     var b = document.createElement('button'), im = new Image(); b.type = 'button'; b.className = 'al-th'; b.setAttribute('aria-label', 'Xem ảnh ' + (i + 1));
-    im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = u; b.appendChild(im); thumbs.appendChild(b); ths.push(b);
+    im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = ver(u, 's'); b.appendChild(im); thumbs.appendChild(b); ths.push(b);
     b.addEventListener('click', function () { touched = true; go(i); });
   });
   else { stage.classList.add('one'); thumbs.hidden = true; }
@@ -81,7 +83,7 @@
 
   /* xem ảnh lớn */
   var lb = $('lbx'), big = $('lbxImg'), at = 0, back = null; if (N === 1) lb.classList.add('one');
-  function show(i) { at = (i + N) % N; big.src = A[at]; big.alt = alt(at); $('lbxCount').textContent = (at + 1) + ' / ' + N; }
+  function show(i) { at = (i + N) % N; big.src = ver(A[at], 'l'); big.alt = alt(at); $('lbxCount').textContent = (at + 1) + ' / ' + N; }
   function openBox(i, from) { back = from || null; show(i); lb.hidden = false; document.body.classList.add('lbx-open'); $('lbxClose').focus({ preventScroll: true }); }
   function closeBox() { lb.hidden = true; document.body.classList.remove('lbx-open'); if (at !== cur) go(at); if (back && back.focus) back.focus({ preventScroll: true }); }
   $('lbxClose').addEventListener('click', closeBox);

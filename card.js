@@ -1,3 +1,8 @@
+/* Bù các lệnh mà điện thoại cũ (iPhone dưới iOS 15.4, Android cũ) chưa có, để thiệp vẫn mở được */
+if (!Object.hasOwn) Object.hasOwn = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+if (!String.prototype.replaceAll) String.prototype.replaceAll = function (from, to) { return this.split(from).join(to); };
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...nodes) { this.textContent = ''; this.append(...nodes); };
+
 'use strict';
 
 const photos = ['1519741497674-611481863552', '1511285560929-80b456fea0bc', '1523438885200-e635ba2c371e']
@@ -164,10 +169,13 @@ const music = get('wedding-music');
 const musicToggle = get('music-toggle');
 const videoPanel = get('video-panel');
 
+/* đã bấm phát nhưng nhạc còn đang tải: chạm nút lúc này không được tính là tắt */
+const musicLoading = () => !music.paused && music.readyState < 3;
 function refreshMusicButton() {
   get('music-action').textContent = youtubeVideoId(model.musicUrl)
     ? (videoPanel.hidden ? 'Mở nhạc' : 'Tắt nhạc')
-    : (music.paused ? 'Bật nhạc' : 'Tắt nhạc');
+    : (music.paused ? 'Bật nhạc' : musicLoading() ? 'Đang mở nhạc' : 'Tắt nhạc');
+  musicToggle.classList.toggle('wait', musicLoading());
 }
 
 function closeVideo() {
@@ -223,7 +231,7 @@ musicToggle.addEventListener('click', () => {
     else playMusic(true);
     return;
   }
-  musicPausedByGuest = !music.paused;
+  musicPausedByGuest = !music.paused && !musicLoading();
   if (musicPausedByGuest) music.pause();
   else playMusic();
 });
@@ -231,6 +239,24 @@ get('close-video').addEventListener('click', () => {
   musicPausedByGuest = true;
   closeVideo();
   musicToggle.focus();
+});
+
+/* Trình duyệt chặn nhạc, cuộc gọi hay ứng dụng khác ngắt nhạc: lần chạm kế tiếp, hoặc lúc quay lại trang, bật lại */
+let musicRetries = 0;
+function resumeMusic(event) {
+  if (!guestMode || musicPausedByGuest || !model.showMusic || !music.paused || youtubeVideoId(model.musicUrl)) return;
+  if (event && event.target instanceof Node && musicToggle.contains(event.target)) return;
+  playMusic();
+}
+for (const name of ['touchend', 'click', 'keydown']) document.addEventListener(name, resumeMusic, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeMusic(); });
+window.addEventListener('pageshow', () => { if (music.hasAttribute('src')) resumeMusic(); });
+for (const name of ['playing', 'waiting', 'canplay']) music.addEventListener(name, refreshMusicButton);
+music.addEventListener('playing', () => { musicRetries = 0; });
+music.addEventListener('error', () => {
+  if (!music.hasAttribute('src') || musicRetries >= 6) return;
+  musicRetries += 1;
+  setTimeout(() => { music.load(); resumeMusic(); }, 900 * musicRetries);
 });
 
 function parseModel(data, migrate = true) {
@@ -247,8 +273,8 @@ function parseModel(data, migrate = true) {
     if (parsed.presetVersion !== coupleData.presetVersion) {
       parsed.musicUrl = coupleData.musicUrl;
       parsed.musicStart = coupleData.musicStart;
-      parsed.dressCode ||= coupleData.dressCode;
-      parsed.dressColors ||= coupleData.dressColors;
+      parsed.dressCode = parsed.dressCode || coupleData.dressCode;
+      parsed.dressColors = parsed.dressColors || coupleData.dressColors;
       if (!parsed.wishesUrl) parsed.wishMode = 'inline';
       parsed.showGiftBox = true;
       if (parsed.order === 'family\nevents\nschedule\nstory\ngallery\nrsvp\nwishes\ngift') parsed.order = defaults.order;
@@ -998,6 +1024,19 @@ get('open-button').addEventListener('click', () => {
   }, reduce ? 0 : 1100);
 });
 
+/* Khách vuốt lên hoặc cuộn ngay ở bìa thay vì chạm phong thư: cũng mở thiệp, để không bị kẹt ở bìa */
+{
+  let startX = 0, startY = 0;
+  const cover = get('cover');
+  const openBySwipe = () => { if (guestMode && !get('open-button').classList.contains('opened')) get('open-button').click(); };
+  cover.addEventListener('touchstart', event => { startX = event.touches[0].clientX; startY = event.touches[0].clientY; }, { passive: true });
+  cover.addEventListener('touchend', event => {
+    const touch = event.changedTouches[0];
+    if (startY - touch.clientY > 24 && startY - touch.clientY > Math.abs(touch.clientX - startX)) openBySwipe();
+  }, { passive: true });
+  cover.addEventListener('wheel', event => { if (event.deltaY > 0) openBySwipe(); }, { passive: true });
+}
+
 function buildFields() {
   for (const [index, [title, fields]] of groups.entries()) {
     const details = element('details');
@@ -1332,12 +1371,58 @@ async function encodeLink(data) {
   return version + btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 
+/* Giải nén gzip cho máy chưa có DecompressionStream (iPhone dưới iOS 16.4, máy Android cũ) */
+function gunzipFallback(src) {
+  var p = 10, flg = src[3];
+  if (src[0] !== 31 || src[1] !== 139 || src[2] !== 8) throw new Error('Invalid gzip');
+  if (flg & 4) p += 2 + src[p] + (src[p + 1] << 8);
+  if (flg & 8) { while (src[p++]) ; }
+  if (flg & 16) { while (src[p++]) ; }
+  if (flg & 2) p += 2;
+  var out = [], buf = 0, cnt = 0;
+  function bits(n) { while (cnt < n) { if (p >= src.length) throw new Error('Truncated'); buf |= src[p++] << cnt; cnt += 8; } var v = buf & ((1 << n) - 1); buf >>>= n; cnt -= n; return v; }
+  function table(lens) {
+    var count = new Array(16).fill(0), offs = new Array(16).fill(0), symbol = [], i;
+    for (i = 0; i < lens.length; i++) count[lens[i]]++;
+    count[0] = 0; for (i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+    for (i = 0; i < lens.length; i++) if (lens[i]) symbol[offs[lens[i]]++] = i;
+    return { count: count, symbol: symbol };
+  }
+  function decode(h) { var code = 0, first = 0, index = 0; for (var len = 1; len < 16; len++) { code |= bits(1); var c = h.count[len]; if (code - c < first) return h.symbol[index + (code - first)]; index += c; first = (first + c) << 1; code <<= 1; } throw new Error('Bad code'); }
+  var LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258], LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  var DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577], DE = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  var last;
+  do {
+    last = bits(1); var type = bits(2), lt, dt, i;
+    if (type === 0) { buf = cnt = 0; var n = src[p] | (src[p + 1] << 8); p += 4; while (n--) out.push(src[p++]); continue; }
+    if (type === 3) throw new Error('Bad block');
+    if (type === 1) { var l = []; for (i = 0; i < 288; i++) l.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8); lt = table(l); dt = table(new Array(30).fill(5)); }
+    else {
+      var nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, ord = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15], cl = new Array(19).fill(0), ls = [];
+      for (i = 0; i < nc; i++) cl[ord[i]] = bits(3);
+      var ct = table(cl);
+      while (ls.length < nl + nd) { var s = decode(ct), prev = 0, rep; if (s < 16) { ls.push(s); continue; } if (s === 16) { prev = ls[ls.length - 1]; rep = 3 + bits(2); } else rep = s === 17 ? 3 + bits(3) : 11 + bits(7); while (rep--) ls.push(prev); }
+      lt = table(ls.slice(0, nl)); dt = table(ls.slice(nl));
+    }
+    for (;;) {
+      var sym = decode(lt); if (sym < 256) { out.push(sym); continue; } if (sym === 256) break;
+      sym -= 257; var len = LB[sym] + bits(LE[sym]), ds = decode(dt), dist = DB[ds] + bits(DE[ds]);
+      if (dist > out.length || out.length > 160000) throw new Error('Invalid link size');
+      while (len--) out.push(out[out.length - dist]);
+    }
+  } while (!last);
+  return Uint8Array.from(out);
+}
+
 async function decodeLink(value) {
   const [version, data] = value.split('.');
   if (!['1', '2'].includes(version) || !data || data.length > 20000) throw new Error('Invalid link');
   const binary = atob(data.replaceAll('-', '+').replaceAll('_', '/'));
   let bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
-  if (version === '2') {
+  if (version === '2' && typeof DecompressionStream === 'undefined') {
+    bytes = gunzipFallback(bytes);
+    if (bytes.length > 160000) throw new Error('Invalid link size');
+  } else if (version === '2') {
     const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
     const chunks = [];
     let length = 0;
@@ -1368,6 +1453,7 @@ async function initialize() {
     }
     render();
     playMusic();
+    if (window.chamSom && !get('open-button').classList.contains('opened')) get('open-button').click();
     return;
   }
   if (coupleDraft) model = { ...defaults, ...coupleData };

@@ -8,7 +8,8 @@
 <meta name="description" content="Trân trọng kính mời bạn đến dự lễ cưới của Thu Thảo & Đức Anh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/ren-trang/ren-trang.css">
 <link rel="stylesheet" href="/ren/fx.css">
 </head>
@@ -92,8 +93,79 @@
   <button class="skip" id="skip" type="button">Bỏ qua ›</button>
 </div>
 
-<!-- ===== TỜ THIỆP ===== -->
 <button class="music" id="music" type="button" aria-label="Bật hoặc tắt nhạc" hidden><span>♫</span></button>
+<audio id="bgm" src="/nhac/thiep.mp3" preload="auto" loop></audio>
+<script>
+/* ===== MỞ THIỆP + NHẠC: nằm ngay trong trang, chạy trước và không phụ thuộc file nào khác,
+   nên dù mạng chậm hay một file bị lỗi thì khách vẫn mở, lướt và nghe nhạc được ===== */
+(function () {
+  var d = document, root = d.documentElement, env = d.getElementById('envelope'), au = d.getElementById('bgm'), btn = d.getElementById('music');
+  var T = window.Thiep = { opened: false, ready: false }, cbs = [], want = false, tries = 0;
+
+  /* ----- nhạc ----- */
+  au.volume = .6;
+  function live() { return !au.paused && !au.ended && au.readyState > 2; }
+  function paint() { btn.classList.toggle('paused', !want || au.paused); btn.classList.toggle('wait', want && !live()); }
+  function play() {
+    if (!want) return; var p;
+    try { p = au.play(); } catch (e) {}
+    if (p && p.then) p.then(paint, paint);
+    paint();
+  }
+  /* bị trình duyệt chặn, bị cuộc gọi hay ứng dụng khác ngắt: lần chạm kế tiếp ở bất cứ đâu sẽ bật lại */
+  function again(e) { if (want && au.paused && !(btn.contains(e.target))) play(); }
+  ['touchend', 'click', 'keydown'].forEach(function (n) { d.addEventListener(n, again, true); });
+  function back() { if (!d.hidden && want && au.paused) play(); }
+  d.addEventListener('visibilitychange', back); window.addEventListener('pageshow', back); window.addEventListener('focus', back);
+  ['play', 'playing', 'pause', 'waiting', 'canplay', 'timeupdate'].forEach(function (n) { au.addEventListener(n, paint); });
+  au.addEventListener('playing', function () { tries = 0; });
+  au.addEventListener('error', function () { if (tries++ < 6) setTimeout(function () { var t = au.currentTime || 0; au.load(); if (t) try { au.currentTime = t; } catch (e) {} play(); }, 900 * tries); });
+  btn.addEventListener('click', function () { if (want && live()) { want = false; au.pause(); } else { want = true; if (au.error) au.load(); play(); } paint(); });
+
+  /* ----- mở thiệp ----- */
+  /* mạng chậm: nhường đường truyền cho nhạc trước, ảnh trang trí tải sau (chờ tối đa 3 giây) */
+  T.afterMusic = function (f) {
+    var done = false, go = function () { if (!done) { done = true; f(); } };
+    if (au.readyState > 2) return go();
+    au.addEventListener('canplay', go); setTimeout(go, 3000);
+  };
+  T.onOpen = function (f) { if (T.opened) f(); else cbs.push(f); };
+  function unlock() { d.body.classList.remove('locked'); }
+  function open(fast) {
+    if (T.opened) return; T.opened = true;
+    if (btn.getAttribute('data-off') === null) { want = true; play(); btn.hidden = false; }
+    if (fast) env.classList.add('fast');
+    env.classList.add('opening'); unlock(); window.scrollTo(0, 0);
+    cbs.forEach(function (f) { try { f(); } catch (e) {} });
+    setTimeout(function () { unlock(); env.style.display = 'none'; }, fast ? 100 : 4000);
+    setTimeout(function () { if (!T.ready) root.classList.add('show-all'); }, 6000);
+  }
+  env.addEventListener('click', function (e) { open(e.target.id === 'skip'); });
+  env.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(false); } });
+  /* khách vuốt thay vì chạm: cũng mở. Chạm mà trình duyệt không báo click: tự mở sau 0,4 giây */
+  var x0 = 0, y0 = 0;
+  env.addEventListener('touchstart', function (e) { var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+  env.addEventListener('touchend', function (e) {
+    var t = e.changedTouches[0], fast = e.target.id === 'skip';
+    if (Math.abs(t.clientX - x0) > 12 || Math.abs(t.clientY - y0) > 12) open(false); else setTimeout(function () { open(fast); }, 400);
+  });
+  env.addEventListener('wheel', function () { open(false); }, { passive: true });
+
+  /* ----- tải các file còn lại theo thứ tự, lỗi thì thử lại ----- */
+  T.load = function (list) {
+    var i = 0, n = 0;
+    (function next() {
+      if (i >= list.length) return;
+      var s = d.createElement('script'); s.src = list[i] + (n ? '?r=' + n : '');
+      s.onload = function () { i++; n = 0; next(); };
+      s.onerror = function () { if (++n > 4) { i++; n = 0; } setTimeout(next, 700 * n); };
+      d.body.appendChild(s);
+    })();
+  };
+})();
+</script>
+
+<!-- ===== TỜ THIỆP ===== -->
 <div class="paper" aria-hidden="true"><img id="paperImg" alt=""></div>
 <div class="vine vine-l" aria-hidden="true"></div><div class="vine vine-r" aria-hidden="true"></div>
 <div class="side side-l" aria-hidden="true"><img id="sideImgL" alt=""></div><div class="side side-r" aria-hidden="true"><img id="sideImgR" alt=""></div>
@@ -275,10 +347,6 @@
 </div>
 <canvas id="fxc" aria-hidden="true"></canvas>
 <button class="autobtn" id="autoBtn" type="button" aria-label="Tự cuộn xuống" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<audio id="bgm" preload="none"></audio>
-<script src="/ren/ren.js"></script>
-<script src="/ren/sections.js"></script>
-<script src="/ren/fx.js"></script>
-<script src="/ren/wish.js"></script>
+<script>Thiep.load(['/ren/ren.js', '/ren/sections.js', '/ren/fx.js', '/ren/wish.js']);</script>
 </body>
 </html>
