@@ -3,7 +3,7 @@ var C = {
   n1: 'Thu Thảo',
   n2: 'Đức Anh',
   date: '2027-01-16T16:30:00+07:00',          // dùng cho đếm ngược
-  dateBig: '16 · 01 · 2027',                    // ngày ở đầu thiệp
+  dateBig: '17 · 01 · 2027',                    // ngày ở đầu thiệp
   dateEnd: '17.01.2027',                        // ngày ở cuối thiệp, dưới tên
   intro: 'Gia đình chúng tôi trân trọng kính mời bạn tới dự bữa cơm thân mật mừng lễ Vu Quy của hai con chúng tôi. Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của gia đình.',
   quote: '“Trăm năm tình viễn, một đời yêu thương.”',
