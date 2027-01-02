@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var A = (C.album || []).map(function (n) { return n.indexOf('/') > -1 ? n : C.photoDir + n; }), N = A.length, sec = $('albumSec');
+  var A = (C.album || []).map(function (n) { return /^(\/|https?:)/.test(n) ? n : C.photoDir + n; }), N = A.length, sec = $('albumSec');
   /* ảnh trong thư mục album/ có thêm bản nhỏ (-s) cho hàng ảnh nhỏ và bản nguyên khung (-l) khi xem lớn */
   function ver(u, v) { return u.indexOf('/album/') > -1 ? u.replace(/\.jpg$/, '-' + v + '.jpg') : u; }
   if (!N || !sec) return; sec.hidden = false;
