@@ -85,7 +85,14 @@
 
   /* xem ảnh lớn */
   var lb = $('lbx'), big = $('lbxImg'), at = 0, back = null, L = A;   /* L: nhóm ảnh đang xem, ảnh phía trên hoặc phần chuyển ảnh */
-  function show(i) { at = (i + L.length) % L.length; big.src = ver(L[at], 'l'); big.alt = alt(at); $('lbxCount').textContent = (at + 1) + ' / ' + L.length; }
+  function show(i) {
+    at = (i + L.length) % L.length;
+    big.src = ver(L[at], 'l');
+    big.alt = alt(at);
+    $('lbxCount').textContent = (at + 1) + ' / ' + L.length;
+    new Image().src = ver(L[(at + 1) % L.length], 'l');
+    new Image().src = ver(L[(at - 1 + L.length) % L.length], 'l');
+  }
   function openBox(i, from, list) { L = list || A; back = from || null; lb.classList.toggle('one', L.length === 1); show(i); lb.hidden = false; document.body.classList.add('lbx-open'); $('lbxClose').focus({ preventScroll: true }); }
   function closeBox() { lb.hidden = true; document.body.classList.remove('lbx-open'); if (L === A && at !== cur) go(at); if (back && back.focus) back.focus({ preventScroll: true }); }
   $('lbxClose').addEventListener('click', closeBox);
