@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Thử khổ điện thoại</title>
+<style>body{margin:0;background:#888;font:13px sans-serif}#bar button{margin:3px}#f{display:flex;gap:8px;padding:4px}iframe{border:0;background:#fff}#log{background:#fff;white-space:pre-wrap}</style>
+<div id="bar"></div><div id="f"></div><div id="log" role="status"></div>
+<script>
+var q=new URLSearchParams(location.search),H=+(q.get('h')||840),list=(q.get('v')||'ren:390,ren-trang:390,ren:320,ren-trang:360').split(','),log=document.getElementById('log'),fr=[];
+function L(s){log.textContent+=s+'\n'}
+var stub='<script>(function(){var f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf("script.google.com")>-1){parent.L("SHEET(stub) "+((o&&o.body)||"GET"));return Promise.resolve(new Response(\'{"ok":true,"wishes":[]}\'))}return f.apply(this,arguments)};addEventListener("error",function(e){if(e.message)parent.L("ERR "+e.message)});window.open=function(){return null}})()<\/script>';
+list.forEach(function(x){var p=x.split(':'),i=document.createElement('iframe');i.width=p[1];i.height=H;i.title=x;f.appendChild(i);fr.push(i);
+ fetch('/thu/'+p[0]+'/index.html').then(function(r){return r.text()}).then(function(t){var d=i.contentDocument;d.open();d.write(t.replace('<head>','<head>'+stub).replace('<script src="/thu/ren/sections.js">',(q.get('n')?'<script>C.album=C.album.concat(C.album,C.album)<\/script>':'')+'<script src="/thu/ren/sections.js">'));d.close()})});
+function all(fn){fr.forEach(function(i){try{fn(i.contentWindow,i.contentDocument,i)}catch(e){L('X '+i.title+' '+e.message)}})}
+function B(n,fn){var b=document.createElement('button');b.textContent=n;b.onclick=fn;bar.appendChild(b)}
+B('Mở',function(){all(function(w,d){d.getElementById('skip').click();d.documentElement.style.scrollBehavior='auto';setTimeout(function(){w.dispatchEvent(new Event('wheel'))},300)})});
+['photoSec','partySec','tlineSec','albumSec'].forEach(function(s){B(s,function(){all(function(w,d){w.scrollTo(0,d.getElementById(s).getBoundingClientRect().top+w.scrollY)})})});
+B('+500',function(){all(function(w){w.scrollBy(0,500)})});
+B('Nhà trai',function(){all(function(w,d){d.getElementById('pt-trai').click()})});
+B('Nhà gái',function(){all(function(w,d){d.getElementById('pt-gai').click()})});
+B('RSVP',function(){all(function(w,d){d.querySelector('.pp.on .go-rsvp').click()})});
+B('Ảnh sau',function(){all(function(w,d){d.getElementById('alNext').click()})});
+B('Tim',function(){all(function(w,d){d.getElementById('alLike').click()})});
+B('Xem lớn',function(){all(function(w,d){d.querySelector('.al-sl.on').click()})});
+B('Lớn sau',function(){all(function(w,d){d.getElementById('lbxNext').click()})});
+B('Đóng',function(){all(function(w,d){d.getElementById('lbxClose').click()})});
+B('Đo',function(){log.textContent='';all(function(w,d,i){var W=d.documentElement.clientWidth,bad=[];
+ d.querySelectorAll('#partySec *,#tlineSec *,#albumSec *').forEach(function(e){if(e.closest('.al-thumbs')&&!e.classList.contains('al-thumbs'))return;var r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>W+1))bad.push(e.className+' '+Math.round(r.left)+'-'+Math.round(r.right))});
+ var side=d.querySelector('.side-l').getBoundingClientRect(),clip=[];d.querySelectorAll('.ptab,.pp.on p,.pp.on h3,.pp.on h4,.pp.on .pill,.pd,.ti,.tline-sub,.al-stage').forEach(function(e){if(e.scrollWidth>e.clientWidth+1)clip.push(e.className+' '+e.scrollWidth+'>'+e.clientWidth)});
+ L(i.title+' W='+W+' scrollW='+d.documentElement.scrollWidth+' side='+Math.round(side.right)+' ngoài:['+bad.join('; ')+'] tràn:['+clip.join('; ')+'] tab='+d.querySelector('.ptab.on').textContent+' ảnh='+d.getElementById('alCount').textContent+' tải='+d.querySelectorAll('.al-sl img').length+' y='+Math.round(w.scrollY)+'/'+d.documentElement.scrollHeight)})});
+</script>
