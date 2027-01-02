@@ -37,6 +37,7 @@
     b.addEventListener('click', function () { touched = true; go(i); });
   });
   else { stage.classList.add('one'); thumbs.hidden = true; }
+  if (N <= 5) thumbs.classList.add('few');   /* ít ảnh: xếp vừa một hàng, không phải kéo ngang */
 
   /* thả tim: nhớ trên máy của khách */
   var KEY = 'album_like', liked = {}; try { liked = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
