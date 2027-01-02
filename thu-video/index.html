@@ -28,6 +28,7 @@ html{--img-paper:url(/ren-trang/img/paper.webp)}
       <p class="dhint">Chọn một màu bên dưới, cặp đôi sẽ đổi trang phục</p>
     </div>
     <div class="swatches rv on" id="swatches"></div>
+    <p id="app" style="font-size:12px;line-height:1.4;color:#a0968c;margin:0;overflow-wrap:anywhere"></p>
   </section>
 </main>
 <script src="/thu-video/nhay.js?v=4"></script>
@@ -44,6 +45,8 @@ html{--img-paper:url(/ren-trang/img/paper.webp)}
     b.onclick = function () { show(i); }; sw.appendChild(b);
   });
   show(0);
+  var u = navigator.userAgent, app = /Zalo/i.test(u) ? 'Zalo' : /FBAN|FBAV|FB_IAB|Messenger/i.test(u) ? 'Messenger hoặc Facebook' : /Instagram/i.test(u) ? 'Instagram' : /CriOS|Chrome\//.test(u) && !/; wv\)/.test(u) ? 'Chrome' : /Version\/[\d.]+.*Safari\//.test(u) ? 'Safari' : 'ứng dụng khác (' + u.replace(/^.*?\) /, '') + ')';
+  document.getElementById('app').textContent = 'Đang mở bằng: ' + app;
 })();
 </script>
 </body>
