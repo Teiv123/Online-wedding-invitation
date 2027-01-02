@@ -5,7 +5,7 @@
   function full(n) { return /^(\/|https?:)/.test(n) ? n : C.photoDir + n; }
   var A = (C.album || []).map(full), P = (C.photos || []).map(full), N = A.length, sec = $('albumSec');
   /* ảnh trong thư mục album/ có thêm bản nhỏ (-s) cho hàng ảnh nhỏ và bản nguyên khung (-l) khi xem lớn */
-  function ver(u, v) { return u.indexOf('/album/') > -1 ? u.replace(/\.jpg$/, '-' + v + '.jpg') : u; }
+  function ver(u, v) { return u.indexOf('/album/') > -1 ? u.replace(/\.jpg$/, '-' + v + '.jpg?v=2') : u; }
   if (!N || !sec) return; sec.hidden = false;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var alt = function (i) { return C.n1 + ' & ' + C.n2 + ' · ảnh ' + (i + 1); };
