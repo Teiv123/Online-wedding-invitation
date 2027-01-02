@@ -83,7 +83,7 @@ var C = {
         sec.innerHTML = ''; figs.forEach(function (x) { if (x) sec.appendChild(x); }); sec.hidden = false;
         if (typeof io !== 'undefined' && io) sec.querySelectorAll('.rv').forEach(function (el) { io.observe(el); }); else sec.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
       };
-      im.src = C.photoDir + n;
+      Thiep.afterMusic(function () { im.src = C.photoDir + n; });
     });
   })();
 
@@ -179,18 +179,26 @@ var C = {
       im.src = base + name + '.' + exts[i];
     })(0);
   }
+  function near(el, f) {
+    if (!('IntersectionObserver' in window)) return Thiep.afterMusic(f);
+    var o = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { o.disconnect(); f(); } }, { rootMargin: '900px 0px' });
+    Thiep.onOpen(function () { Thiep.afterMusic(function () { o.observe(el); }); });
+  }
   var root = document.documentElement;
   find('envelope', function (u) { root.style.setProperty('--img-envelope', 'url(' + u + ')'); root.classList.add('img-envelope'); });
   find('seal', function (u) { $('sealImg').src = u; $('sealImg').hidden = false; root.classList.add('img-seal'); });
+  Thiep.afterMusic(function () {
   find('paper', function (u) { $('paperImg').src = u; root.style.setProperty('--img-paper', 'url(' + u + ')'); root.classList.add('img-paper'); });
   find('frame-side', function (u) { $('sideImgL').src = u; $('sideImgR').src = u; root.classList.add('img-side'); });
   find('frame-top', function (u) { $('frTopImg').src = u; root.classList.add('img-frtop'); });
   find('frame-bottom', function (u) { $('frBottomImg').src = u; root.classList.add('img-frbottom'); });
+  });
+  /* tranh minh họa chỉ tải khi khách lướt gần tới */
   document.querySelectorAll('.slot').forEach(function (sl) {
     var n = sl.getAttribute('data-ill');
-    find('ill-' + n, function (u) {
+    near(sl, function () { find('ill-' + n, function (u) {
       var im = document.createElement('img'); im.alt = ''; im.src = u; sl.appendChild(im); sl.classList.add('img'); root.classList.add('img-' + n);
-    });
+    }); });
   });
   /* vị trí dấu + đường ánh sáng chạy dọc mép nắp thư */
   document.querySelector('.envelope').style.setProperty('--seal-y', C.sealY + '%');

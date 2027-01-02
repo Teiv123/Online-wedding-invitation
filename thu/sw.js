@@ -9,10 +9,13 @@ function inj(s){return '<script>(function(){var S="'+s+'",f=window.fetch;window.
 function old(t){return t.replace(/inset:[^;}]*;?/g,'').replace(/[\w-]+:[^;{}]*\d(?:s|d)vh[^;{}]*;?/g,'').replace(/aspect-ratio:[^;}]*;?/g,'')}
 var bw={};
 function pace(key,body,rate){ // mọi file của một lượt thử dùng chung băng thông
-  var r=body.getReader();
-  return new ReadableStream({pull:function(c){return r.read().then(function(x){if(x.done){c.close();return}
-    var b=bw[key]||(bw[key]={t:0}),now=Date.now();b.t=Math.max(b.t,now)+x.value.length/rate;
-    return new Promise(function(k){setTimeout(function(){try{c.enqueue(x.value)}catch(e){}k()},b.t-now)})})},cancel:function(){r.cancel()}},{highWaterMark:0});
+  var r=body.getReader(),rest=null; /* chia nhỏ 8 KB để các file tải song song công bằng */
+  return new ReadableStream({pull:async function(c){
+    if(!rest||!rest.length){var x=await r.read();if(x.done){c.close();return}rest=x.value}
+    var k=rest.subarray(0,8192);rest=rest.subarray(8192);
+    var b=bw[key]||(bw[key]={t:0}),now=Date.now();b.t=Math.max(b.t,now)+k.length/rate;
+    await new Promise(function(z){setTimeout(z,b.t-now)});try{c.enqueue(k)}catch(e){}
+  },cancel:function(){r.cancel()}},{highWaterMark:0});
 }
 self.addEventListener('fetch',function(e){e.respondWith((async function(){
   var u=new URL(e.request.url),page;
