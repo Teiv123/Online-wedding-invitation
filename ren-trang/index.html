@@ -123,6 +123,12 @@
   btn.addEventListener('click', function () { if (want && live()) { want = false; au.pause(); } else { want = true; if (au.error) au.load(); play(); } paint(); });
 
   /* ----- mở thiệp ----- */
+  /* mạng chậm: nhường đường truyền cho nhạc trước, ảnh trang trí tải sau (chờ tối đa 3 giây) */
+  T.afterMusic = function (f) {
+    var done = false, go = function () { if (!done) { done = true; f(); } };
+    if (au.readyState > 2) return go();
+    au.addEventListener('canplay', go); setTimeout(go, 3000);
+  };
   T.onOpen = function (f) { if (T.opened) f(); else cbs.push(f); };
   function unlock() { d.body.classList.remove('locked'); }
   function open(fast) {
@@ -131,7 +137,7 @@
     if (fast) env.classList.add('fast');
     env.classList.add('opening'); unlock(); window.scrollTo(0, 0);
     cbs.forEach(function (f) { try { f(); } catch (e) {} });
-    setTimeout(function () { unlock(); if (env.parentNode) env.parentNode.removeChild(env); }, fast ? 100 : 4000);
+    setTimeout(function () { unlock(); env.style.display = 'none'; }, fast ? 100 : 4000);
     setTimeout(function () { if (!T.ready) root.classList.add('show-all'); }, 6000);
   }
   env.addEventListener('click', function (e) { open(e.target.id === 'skip'); });
