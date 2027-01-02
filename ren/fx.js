@@ -22,13 +22,13 @@
 
   /* ---------- canvas: cánh hoa, lấp lánh, pháo giấy ---------- */
   var cv = $('fxc'), ctx = cv && cv.getContext && cv.getContext('2d');
-  var W = 0, H = 0, dpr = 1, parts = [], running = false, lastT = 0, slowRun = 0, fade = 0, petalsOn = false;
+  var W = 0, H = 0, dpr = 1, parts = [], running = false, lastT = 0, slowRun = 0, slowAll = 0, fade = 0, petalsOn = false;
   var PAL = trang
     ? { petal: ['#fffaf0', '#f6e6c8', '#ecd4a2', '#ffffff'], gold: '#e6c27a', conf: ['#e6c27a', '#fff3d6', '#d9c4a0', '#ffffff'] }
     : { petal: ['#f7b8c4', '#fbd3da', '#ee9fb0', '#ffe3a8'], gold: '#e6bf72', conf: ['#f4a9b8', '#e6bf72', '#ffffff', '#ee8fa4'] };
   function size() {
     if (!cv) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -68,7 +68,7 @@
     if (document.hidden) { requestAnimationFrame(loop); return; }
     if (petalsOn && fade < 1) fade = Math.min(1, fade + dt * .5);
     /* máy yếu: giảm bớt hiệu ứng */
-    if (dt > .036) { if (++slowRun > 40) { slowRun = 0; var k = 0; for (var q = parts.length - 1; q >= 0 && k < 5; q--) if (parts[q].t === 'p' || parts[q].t === 's') { parts.splice(q, 1); k++; } } } else slowRun = Math.max(0, slowRun - 1);
+    if (dt > .036) { if (++slowRun > 40) { slowRun = 0; if (++slowAll > 2) { root.classList.add('lite'); petalsOn = false; parts = []; } var k = 0; for (var q = parts.length - 1; q >= 0 && k < 5; q--) if (parts[q].t === 'p' || parts[q].t === 's') { parts.splice(q, 1); k++; } } } else slowRun = Math.max(0, slowRun - 1);
     ctx.clearRect(0, 0, W, H);
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i];
@@ -103,18 +103,18 @@
   /* ---------- khi mở thiệp xong ---------- */
   var opened = false;
   function onOpen() {
-    if (opened) return; opened = true;
+    if (opened) return; opened = true; userMoved = false;
     setTimeout(startPetals, 1800);
     setTimeout(function () { var b = $('autoBtn'); if (b) b.hidden = false; }, 2600);
     if (!reduce) setTimeout(function () { if (window.scrollY < 150 && !userMoved) autoStart(); }, 5200);
   }
-  if (!body.classList.contains('locked')) onOpen();
-  else new MutationObserver(function () { if (!body.classList.contains('locked')) onOpen(); }).observe(body, { attributes: true, attributeFilter: ['class'] });
 
   /* ---------- tự cuộn xuống ---------- */
   var btn = $('autoBtn'), auto = false, pos = 0, lt = 0, userMoved = false;
   function step(t) {
     if (!auto) return;
+    /* khách đang tự lướt thì nhường ngay, không kéo trang ngược lại */
+    if (Math.abs(window.scrollY - pos) > 6) { autoStop(); return; }
     var dt = Math.min(.05, (t - lt) / 1000); lt = t;
     pos += (innerWidth < 600 ? 52 : 68) * dt;
     var max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
@@ -126,8 +126,11 @@
   ['touchstart', 'wheel', 'mousedown', 'keydown'].forEach(function (ev) {
     addEventListener(ev, function (e) { if (btn && btn.contains(e.target)) return; userMoved = true; if (auto) autoStop(); }, { passive: true });
   });
+  addEventListener('touchmove', function () { userMoved = true; if (auto) autoStop(); }, { passive: true });
   document.addEventListener('focusin', function (e) { if (auto && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) autoStop(); });
   if (btn) btn.addEventListener('click', function () { userMoved = true; auto ? autoStop() : autoStart(); });
+
+  Thiep.onOpen(onOpen);
 
   /* ---------- parallax ảnh cưới ---------- */
   var imgs = [], ticking = false;
@@ -143,10 +146,17 @@
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(par); } }, { passive: true });
   var ps = $('photoSec'); if (ps) new MutationObserver(collect).observe(ps, { childList: true });
 
+  /* viền sáng chỉ chạy khi đang nằm trong màn hình, để máy yếu lướt không khựng */
+  if ('IntersectionObserver' in window) {
+    var see = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('see', e.isIntersecting); }); });
+    var seeAll = function () { document.querySelectorAll('.arch,.gc').forEach(function (el) { see.observe(el); }); };
+    seeAll(); [$('photoSec'), $('giftCards')].forEach(function (el) { if (el) new MutationObserver(seeAll).observe(el, { childList: true }); });
+  } else root.classList.add('lite');
+
   /* ---------- chúc phúc online ---------- */
   var G = window.C && C.gift, sec = $('giftSec');
   function findImg(name, ok) {
-    var base = body.getAttribute('data-img') || '/ren/img/', ex = ['png', 'webp', 'jpg'];
+    var base = body.getAttribute('data-img') || '/ren/img/', ex = ['webp', 'png', 'jpg'];
     (function next(i) { if (i >= ex.length) return; var im = new Image(); im.onload = function () { ok(im.src); }; im.onerror = function () { next(i + 1); }; im.src = base + name + '.' + ex[i]; })(0);
   }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

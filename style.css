@@ -11,10 +11,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #82
 .brand span{margin-right:.3rem;color:#925160}
 .small-button,.solid-button{display:inline-flex;justify-content:center;align-items:center;padding:.6rem .95rem;border:1px solid #9b727b;border-radius:3px;background:#fffcf9;color:#5f2538;font-size:.875rem;font-weight:600;text-decoration:none;text-align:center}
 .solid-button{background:#6d2f42;border-color:#6d2f42;color:white}
-.cover{min-height:calc(100svh - 63px);display:grid;place-items:center;text-align:center;padding:clamp(2.6rem,8vh,6rem) max(1.35rem,4vw);position:relative;isolation:isolate;overflow:hidden;background:var(--paper)}
+.cover{min-height:calc(100vh - 63px);min-height:calc(100svh - 63px);display:grid;place-items:center;text-align:center;padding:clamp(2.6rem,8vh,6rem) max(1.35rem,4vw);position:relative;isolation:isolate;overflow:hidden;background:var(--paper)}
 .guest .cover{min-height:100svh}
 .cover::before,.cover::after{content:"";position:absolute;z-index:-1;pointer-events:none}
-.cover::before{inset:0;background:url("/botanical-paper.jpg") center / cover;mix-blend-mode:multiply;opacity:.59}
+.cover::before{top:0;right:0;bottom:0;left:0;background:url("/botanical-paper.jpg") center / cover;mix-blend-mode:multiply;opacity:.59}
 .cover::after{inset:clamp(.55rem,2vw,1.5rem);border:1px solid color-mix(in srgb,var(--accent),transparent 70%);outline:1px solid color-mix(in srgb,var(--accent),transparent 88%);outline-offset:.33rem}
 .cover-content{width:min(100%,68rem);display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1rem,5vw,4.25rem);align-items:center;position:relative}
 .cover-copy{min-width:0}
@@ -29,7 +29,7 @@ h1{font-size:clamp(2.6rem,6.4vw,5.8rem);margin:.13em 0 .28em;letter-spacing:-.06
 .cover-date{margin:0;font-size:.88rem;letter-spacing:.1em}
 .envelope-button{display:grid;justify-items:center;gap:1.1rem;border:0;background:transparent;color:inherit;margin:0 auto;padding:4rem 0 0;min-width:min(100%,15rem);width:100%}
 .envelope{display:block;position:relative;width:min(100%,400px);aspect-ratio:1.62;perspective:850px;isolation:isolate;filter:drop-shadow(0 17px 19px #3f162c46);margin-top:.7rem}
-.envelope-back,.envelope-front,.envelope-flap{position:absolute;inset:0;border-radius:4px}
+.envelope-back,.envelope-front,.envelope-flap{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:4px}
 .envelope-back{background:color-mix(in srgb,var(--accent),#210e19 35%)}
 .insert{position:absolute;inset:-25% 13% 12% 12%;display:grid;grid-template-rows:minmax(0,1fr) auto;border:1px solid #c4a17d;background:#fff7e8;color:#794354;padding:7px 7px 5px;transform:rotate(-8deg);transition:transform .7s .15s cubic-bezier(.2,.7,.23,1)}
 .insert img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 42%;filter:saturate(.83)}
@@ -172,7 +172,7 @@ summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 .file-action{display:inline-grid;border:1px solid #9b727b;border-radius:3px;padding:.4rem .62rem;cursor:pointer;color:#5f2538;position:relative}
 .file-action:has(:disabled){opacity:.5;cursor:default}
 .file-action:focus-within{outline:2px solid #8266a9;outline-offset:2px}
-.field .file-action input{opacity:0;position:absolute;inset:0;cursor:inherit;height:100%;padding:0}
+.field .file-action input{opacity:0;position:absolute;top:0;right:0;bottom:0;left:0;cursor:inherit;height:100%;padding:0}
 .upload-preview{width:4.4rem;aspect-ratio:1;position:relative}
 .upload-preview img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
 .upload-preview button{position:absolute;right:0;top:0;background:#fffaf5;border-radius:0 4px 0 4px;font-size:1.25rem;padding:.05rem .3rem}
@@ -184,7 +184,7 @@ summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 .video-panel iframe{display:block;width:100%;height:max(200px,calc(100vw * .48));max-height:215px;border:0;background:#25171a}
 .video-panel a{display:inline-block;margin-top:.4rem;font-size:.8rem}
 .petal-layer,.opening-burst,.envelope-glint{display:none;pointer-events:none}
-.effects .petal-layer{position:absolute;display:block;inset:0;z-index:0;overflow:hidden}
+.effects .petal-layer{position:absolute;display:block;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden}
 .cover-content{z-index:1}
 .petal-layer span{position:absolute;top:-1.5rem;left:var(--left);width:var(--size);height:calc(var(--size) * .72);border-radius:68% 23% 67% 40%;background:linear-gradient(125deg,#e5a290,#9b334b);box-shadow:inset 0 0 .2rem #f0cbb8;opacity:0;animation:petal-fall var(--duration) var(--delay) linear infinite}
 .petal-layer span:nth-child(3n){background:linear-gradient(125deg,#f6deb4,#c4a363)}
@@ -194,7 +194,7 @@ summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 @keyframes lettered{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .effects .envelope-button:not(.opened) .seal{animation:seal-light 2.9s ease-in-out infinite}
 @keyframes seal-light{50%{box-shadow:1px 4px 9px #250b18a8,inset 0 0 0 3px #fff2bf53,0 0 20px #ffcf7b8c}}
-.effects .envelope-glint{display:block;position:absolute;inset:0;z-index:3;clip-path:polygon(0 0,100% 0,53% 58%,50% 59%,47% 58%);background:linear-gradient(105deg,transparent 35%,#fff0c953 49%,transparent 62%);background-size:250% 100%;background-repeat:no-repeat;animation:gold-sweep 5.8s .8s ease-in-out infinite}
+.effects .envelope-glint{display:block;position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;clip-path:polygon(0 0,100% 0,53% 58%,50% 59%,47% 58%);background:linear-gradient(105deg,transparent 35%,#fff0c953 49%,transparent 62%);background-size:250% 100%;background-repeat:no-repeat;animation:gold-sweep 5.8s .8s ease-in-out infinite}
 .envelope-button.opened .envelope-glint{display:none}
 @keyframes gold-sweep{0%,26%{background-position:145% 0}65%,100%{background-position:-55% 0}}
 .effects .opening-burst{display:block;position:absolute;top:55%;left:50%;z-index:7}
@@ -204,7 +204,7 @@ summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 @keyframes burst-petal{0%{opacity:0;transform:translate(0,0) scale(.25)}13%{opacity:1}73%{opacity:.95}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin)) scale(.72)}}
 .section-enter{opacity:.15;transform:translateY(24px);transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .section-enter.section-arrived,.section-enter:focus-within{opacity:1;transform:none}
-.letter-glow{display:none;position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.letter-glow{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none;overflow:hidden}
 .effects.inside-open .letter-glow{display:block}
 .letter-glow i{position:absolute;top:var(--y);left:var(--x);width:5px;aspect-ratio:1;border-radius:.1rem;background:#ffedba;box-shadow:0 0 8px 2px #eec47787;opacity:0;animation:silk-spark var(--duration) var(--delay) ease-in-out infinite}
 .letter-glow i:nth-child(3n){width:9px;border-radius:50%;background:#f9ce85;filter:blur(1.2px)}
@@ -216,7 +216,7 @@ summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 @keyframes inner-arrival{from{opacity:.22;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes swatch-reveal{from{opacity:0;transform:scale(.35) rotate(-32deg);filter:brightness(1.4)}to{opacity:1;transform:none;filter:none}}
 .effects .section-arrived .event-card{position:relative;overflow:hidden}
-.effects .section-arrived .event-card::after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,#efc67849 48%,transparent 60%);background-position:130% center;background-size:220% 100%;animation:card-shine 1s calc(var(--enter-delay) + .28s) ease-out both}
+.effects .section-arrived .event-card::after{content:"";pointer-events:none;position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(112deg,transparent 34%,#efc67849 48%,transparent 60%);background-position:130% center;background-size:220% 100%;animation:card-shine 1s calc(var(--enter-delay) + .28s) ease-out both}
 @keyframes card-shine{from{background-position:140% center;opacity:.6}to{background-position:-40% center;opacity:0}}
 .gift-sparks{position:absolute;z-index:3;left:50%;top:42%;pointer-events:none}
 .gift-sparks i{background:#efc172;box-shadow:0 0 8px #efc1727d}

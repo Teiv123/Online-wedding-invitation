@@ -7,10 +7,11 @@
   <title>Một Ngày Chung Đôi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;1,500&family=Pinyon+Script&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;1,500&family=Pinyon+Script&family=Dancing+Script:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/enhance.css">
-  <script src="/card.js" defer></script>
+  <script>/* mạng chập chờn làm hỏng file chính: tự tải lại */function taiLai(n){setTimeout(function(){var s=document.createElement('script');s.src='/card.js?r='+n;if(n<4)s.onerror=function(){taiLai(n+1)};document.body.appendChild(s)},800*n)}</script>
+  <script src="/card.js" defer onerror="taiLai(1)"></script>
   <script src="/enhance.js" defer></script>
 </head>
 <body>

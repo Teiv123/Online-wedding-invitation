@@ -49,8 +49,7 @@ var C = {
   /* Lời chúc + danh sách xác nhận: dán địa chỉ Google Apps Script (xem file HUONG-DAN-LOI-CHUC.md). Để trống thì phần Gửi lời chúc tự ẩn */
   wishApi: 'https://script.google.com/macros/s/AKfycby_zro5F6q34JmiJXBDIfQl-aGM8v9Uyi_AobigQjpRvz1QgO8a7avg9xT893ysiSCa/exec',
   zalo: '',                                     // số Zalo nhận phản hồi, ví dụ 0912345678 (để trống nếu chưa có)
-  music: '/nhac/wedding.mp3',
-  musicStart: 15,  // bắt đầu nhạc từ giây thứ mấy (bỏ qua đoạn đầu)
+  music: '/nhac/thiep.mp3',   // đã cắt sẵn từ giây 15 của wedding.mp3 và nén nhẹ. Đổi bài: thay file này (hoặc sửa thẻ <audio> trong hai file index.html)
   sealY: 52,       // vị trí con dấu theo % chiều cao màn hình (đỉnh chữ V của nắp thư). Khi dùng ảnh phong thư riêng, chỉnh số này cho khớp
   vTopY: 24        // % chiều cao nơi hai cạnh nắp thư chạm mép màn hình (để vẽ ánh sáng chạy dọc mép)
 };
@@ -149,14 +148,19 @@ var C = {
     /* video người thật (tùy chọn): đặt dress-1.mp4 … dress-5.mp4 (theo thứ tự màu) hoặc dress.mp4 vào thư mục img */
     var base = document.body.getAttribute('data-img') || '', vid = $('dvid'), map = {}, def = null, cur = -1;
     function probe(url, ok) { fetch(url, { method: 'HEAD' }).then(function (r) { if (r.ok && /video|octet/.test(r.headers.get('content-type') || 'video')) ok(url); }).catch(function () {}); }
+    var near = !('IntersectionObserver' in window);
     function show(i) {
-      var u = map[i] || def; if (!u || u === cur) return; cur = u;
+      var u = map[i] || def; if (!near || !u || u === cur) return; cur = u;
       vid.style.opacity = 0;
       setTimeout(function () { vid.src = u; vid.load(); var p = vid.play(); if (p && p.catch) p.catch(function () {}); vid.style.opacity = 1; }, 220);
     }
     var sel = 0;
+    function probeAll() {
     C.swatches.forEach(function (c, i) { probe(base + 'dress-' + (i + 1) + '.mp4', function (u) { map[i] = u; if (!def) def = u; dance.classList.add('vid'); if (Object.keys(map).length > 1) dance.classList.add('multi'); show(sel); }); });
     probe(base + 'dress.mp4', function (u) { def = u; dance.classList.add('vid'); show(sel); });
+    }
+    if (near) probeAll();
+    else { var pre = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { pre.disconnect(); near = true; probeAll(); } }, { rootMargin: '900px 0px' }); pre.observe(dance); }
     $('swatches').addEventListener('click', function (e) { var b = e.target.closest('.sw'); if (!b) return; sel = [].indexOf.call(b.parentNode.children, b); show(sel); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (!dance.classList.contains('vid') || !vid.src) return; if (x.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); }); }, { threshold: .2 }).observe(dance);
     var a = $('bgm');
@@ -165,7 +169,7 @@ var C = {
   })();
 
   /* ----- ảnh thay thế: tự bật khi file tồn tại trong thư mục img/ ----- */
-  var base = document.body.getAttribute('data-img') || '/ren/img/', exts = ['png', 'webp', 'jpg'];
+  var base = document.body.getAttribute('data-img') || '/ren/img/', exts = ['webp', 'png', 'jpg'];
   function find(name, ok) {
     (function next(i) {
       if (i >= exts.length) return;
@@ -227,30 +231,8 @@ var C = {
     if (el.closest('.cover')) { setTimeout(function () { el.classList.add('on'); }, 1500 + i * 420); } else io.observe(el);
   }); }
 
-  /* mở phong thư */
-  var env = $('envelope'), opened = false, audio = $('bgm'), mus = $('music');
-  function open(fast) {
-    if (opened) return; opened = true;
-    if (fast) env.classList.add('fast');
-    env.classList.add('opening');
-    document.body.classList.remove('locked');
-    window.scrollTo(0, 0);
-    watch();
-    if (C.music) {
-      audio.src = C.music; audio.volume = .6;
-      var st = C.musicStart || 0;
-      audio.addEventListener('loadedmetadata', function () { if (st && audio.duration > st) audio.currentTime = st; }, { once: true });
-      audio.addEventListener('ended', function () { audio.currentTime = st; audio.play(); });
-      audio.play().then(function () { mus.classList.remove('paused'); }).catch(function () { mus.classList.add('paused'); });
-      mus.hidden = false;
-    }
-    setTimeout(function () { env.remove(); }, fast ? 100 : 4000);
-  }
-  env.addEventListener('click', function (e) { open(e.target.id === 'skip'); });
-  env.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(false); } });
-  mus.addEventListener('click', function () {
-    if (audio.paused) { audio.play(); mus.classList.remove('paused'); } else { audio.pause(); mus.classList.add('paused'); }
-  });
+  /* phong thư và nhạc: xem đoạn script ngay trong index.html */
+  Thiep.onOpen(watch);
 
   /* RSVP: tạo lời nhắn, sao chép + mở Zalo */
   $('rsvpForm').addEventListener('submit', function (e) {
@@ -267,4 +249,5 @@ var C = {
     else if (window.fxCopy) fxCopy(msg, done);
     else done(false);
   });
+  Thiep.ready = true;
 })();
