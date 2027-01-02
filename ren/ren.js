@@ -34,7 +34,7 @@ var C = {
   cover: ['album/cover.jpg'],                             // ảnh khung vòm đầu thiệp
   photos: ['album/05049.jpg', 'album/04755.jpg', 'album/05377.jpg',                            // dải 3 ảnh
     'album/04568.jpg', 'album/vows.jpg', 'album/05205.jpg', 'album/05731.jpg'],                // lưới 4 ảnh
-  album: ['album/05800.jpg', 'album/04486.jpg', 'album/05092.jpg', 'album/05646.jpg', 'album/05386.jpg'],  // phần "Chạm vào ảnh để xem lớn": 5 ảnh
+  album: ['album/memorios 01.jpg', 'album/04486.jpg', 'album/memorios 02.jpg', 'album/05646.jpg', 'album/memorios 03.jpg'],  // phần "Chạm vào ảnh để xem lớn": 5 ảnh
   swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
   rsvpText: 'Bạn vui lòng xác nhận tham dự giúp gia đình trước ngày 10/01/2027 nhé.',
   thanks: 'Sự hiện diện của Quý vị là niềm vinh hạnh cho gia đình chúng tôi!',
