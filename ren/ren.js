@@ -44,7 +44,7 @@ var C = {
     text: 'Nếu chưa thể đến chung vui, bạn có thể gửi lời chúc và mừng cưới tới hai bạn qua mã QR dưới đây. Xin chân thành cảm ơn!',
     cards: [
       { who: 'CÔ DÂU', name: 'Thu Thảo', bank: 'BIDV · CN Hồng Hà PGD Tam Trinh', acc: '1990609681', qr: 'qr-codau' },
-      { who: 'CHÚ RỂ', name: 'Đức Anh', bank: '', acc: '', qr: 'qr-chure' }
+      { who: 'CHÚ RỂ', name: 'Đức Anh', bank: 'Vietcombank', acc: '0541000315175' }
     ]
   },
   /* Lời chúc + danh sách xác nhận: dán địa chỉ Google Apps Script (xem file HUONG-DAN-LOI-CHUC.md). Để trống thì phần Gửi lời chúc tự ẩn */
