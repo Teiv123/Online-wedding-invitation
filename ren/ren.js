@@ -6,15 +6,32 @@ var C = {
   dateBig: '16 · 01 · 2027',
   intro: 'Gia đình chúng tôi trân trọng kính mời bạn tới dự bữa cơm thân mật mừng lễ Vu Quy của hai con chúng tôi. Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của gia đình.',
   quote: '“Trăm năm tình viễn, một đời yêu thương.”',
-  tlHead: 'NHỮNG NGÀY VUI',
-  events: [
-    { when: 'THỨ BẢY · 16 · 01 · 2027', title: 'Bữa cơm thân mật', desc: '16 giờ 30 · Tư gia nhà gái<br><small>(Tức ngày 09 tháng 12 năm Bính Ngọ)</small>', icon: 'i-coupes', ill: 'champagne' },
-    { when: 'CHỦ NHẬT · 17 · 01 · 2027', title: 'Lễ Vu Quy', desc: '6 giờ 00 · Tư gia nhà gái<br><small>(Tức ngày 10 tháng 12 năm Bính Ngọ)</small><span class="prog"><span><b>6h05</b>Nhà trai đến nhà gái làm lễ xin dâu</span><span><b>7h35</b>Cô dâu theo chồng về nhà trai</span><span><b>10h30</b>Đoàn đón dâu về đến nhà trai</span><span><b>Sau đó</b>Khai tiệc</span></span>', icon: 'i-rings', ill: 'rings' }
+  /* ----- TIỆC HAI NHÀ: mỗi bên một tab. time: giờ tiệc, hai dòng cách nhau bằng <br>; map: từ khóa tìm trên Google Maps ----- */
+  partyOpen: 'gai',     // tab mở sẵn: 'trai' hoặc 'gai'
+  parties: [
+    { id: 'trai', tab: 'Tiệc nhà trai', title: 'Khai tiệc sau lễ đón dâu',
+      time: 'Sau<br>10 giờ 30', d: '17', m: '01', y: '27', dow: 'Chủ Nhật', lunar: 'Tức ngày 10 tháng 12 năm Bính Ngọ',
+      place: 'Tư gia nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa', fam: 'Ông Đỗ Đức Dũng<br>Bà Lương Thị Luyên', map: 'Xã Hoằng Thanh, Thanh Hóa' },
+    { id: 'gai', tab: 'Tiệc nhà gái', title: 'Bữa cơm thân mật',
+      time: '16 giờ 30', d: '16', m: '01', y: '27', dow: 'Thứ Bảy', lunar: 'Tức ngày 09 tháng 12 năm Bính Ngọ',
+      place: 'Tư gia nhà gái', addr: 'SN 10A – 707 Lý Bôn<br>Phường Trần Lãm, tỉnh Hưng Yên', fam: 'Ông Lê Minh Diên<br>Bà Trần Thị Lan', map: '707 Lý Bôn, Phường Trần Lãm, Hưng Yên' }
   ],
-  places: [
-    { name: 'Tư gia nhà gái', addr: 'SN 10A – 707 Lý Bôn<br>Phường Trần Lãm, tỉnh Hưng Yên<span class="fam">Ông Lê Minh Diên · Bà Trần Thị Lan</span>', map: '707 Lý Bôn, Phường Trần Lãm, Hưng Yên' },   // map: từ khóa tìm trên Google Maps
-    { name: 'Nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa<span class="fam">Ông Đỗ Đức Dũng · Bà Lương Thị Luyên</span>', map: 'Xã Hoằng Thanh, Thanh Hóa' }
-  ],
+  /* ----- TIMELINE: icon có sẵn: gift, car, home, glass, camera, rings ----- */
+  timeline: {
+    sub: 'Lễ Vu Quy · Chủ Nhật, 17.01.2027<small>6 giờ 00 tại tư gia nhà gái<br>Tức ngày 10 tháng 12 năm Bính Ngọ</small>',
+    photo: 'couple.jpg',   // ảnh nền (để '' nếu không dùng)
+    items: [
+      { t: '6h05', text: 'Nhà trai đến nhà gái làm lễ xin dâu', icon: 'gift' },
+      { t: '7h35', text: 'Cô dâu theo chồng về nhà trai', icon: 'car' },
+      { t: '10h30', text: 'Đoàn đón dâu về đến nhà trai', icon: 'home' },
+      { t: 'Sau đó', text: 'Khai tiệc', icon: 'glass' }
+    ]
+  },
+  /* ----- ẢNH: bỏ file vào thư mục /ren/img/ rồi thêm tên vào đây, cả hai mẫu cùng đổi.
+     Từ 6 ảnh: thêm dải 3 ảnh phía trên. Từ 9 ảnh: thêm lưới 4 ảnh ----- */
+  photoDir: '/ren/img/',
+  cover: ['couple.jpg'],                                  // ảnh khung vòm đầu thiệp
+  album: ['couple.jpg', 'couple-2.jpg', 'couple-3.jpg'],  // ảnh trong mục Our Memories
   dressTitle: 'GỢI Ý DRESS CODE',
   dressText: 'Chúng mình rất vui nếu bạn mặc tông màu kem, vàng champagne, xanh xám nhạt hoặc xanh navy.',
   swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
@@ -47,7 +64,7 @@ var C = {
   $('n1').textContent = C.n1; $('n2').textContent = C.n2;
   $('dateBig').textContent = C.dateBig; $('dateSmall').textContent = C.dateBig;
   $('introText').textContent = C.intro; $('quoteText').textContent = C.quote;
-  $('tlHead').textContent = C.tlHead; $('rsvpText').textContent = C.rsvpText;
+  $('rsvpText').textContent = C.rsvpText;
   $('dressTitle').textContent = C.dressTitle; $('dressText').textContent = C.dressText;
   $('sign').textContent = C.n1 + ' & ' + C.n2; $('thanks').textContent = C.thanks;
   document.title = 'Thiệp cưới ' + C.n1 + ' & ' + C.n2;
@@ -57,32 +74,68 @@ var C = {
     var b = document.createElement('b'); b.textContent = guest; g.appendChild(b);
   }
 
-  /* ảnh cưới (tùy chọn): đặt couple.jpg, couple-2.jpg, couple-3.jpg, couple-4.jpg vào thư mục img */
+  /* ảnh khung vòm đầu thiệp (C.cover) */
   (function () {
-    var sec = $('photoSec'), base = document.body.getAttribute('data-img') || '', names = ['couple', 'couple-2', 'couple-3', 'couple-4'], figs = [];
-    names.forEach(function (n, i) {
+    var sec = $('photoSec'), figs = [];
+    (C.cover || []).forEach(function (n, i) {
       var im = new Image(); im.alt = C.n1 + ' & ' + C.n2; im.decoding = 'async';
       im.onload = function () {
         var f = document.createElement('figure'), w = document.createElement('div'); f.className = 'arch rv'; w.className = 'arch-in'; w.appendChild(im); f.appendChild(w); figs[i] = f;
         sec.innerHTML = ''; figs.forEach(function (x) { if (x) sec.appendChild(x); }); sec.hidden = false;
         if (typeof io !== 'undefined' && io) sec.querySelectorAll('.rv').forEach(function (el) { io.observe(el); }); else sec.querySelectorAll('.rv').forEach(function (el) { el.classList.add('on'); });
       };
-      im.src = base + n + '.jpg';
+      im.src = C.photoDir + n;
     });
   })();
 
-  var tl = '';
-  C.events.forEach(function (e) {
-    tl += '<div class="tl rv"><span class="slot" data-ill="' + e.ill + '"><svg viewBox="0 0 130 100"><use href="#' + e.icon + '"/></svg></span><p class="when">' + e.when + '</p><h3>' + e.title + '</h3><p>' + e.desc + '</p></div>';
-  });
-  $('tlList').innerHTML = tl;
+  /* tiệc hai nhà: tab + thẻ thông tin */
+  (function () {
+    var tabs = $('partyTabs'), box = $('partyPanels'), h = '', p = '';
+    C.parties.forEach(function (x) {
+      var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.map);
+      h += '<button type="button" role="tab" class="ptab" id="pt-' + x.id + '" aria-controls="pp-' + x.id + '" data-id="' + x.id + '">' + x.tab + '<small>' + x.d + '.' + x.m + '</small></button>';
+      p += '<div class="pp" role="tabpanel" id="pp-' + x.id + '" aria-labelledby="pt-' + x.id + '">' +
+        '<h3 class="pp-title">' + x.title + '</h3>' +
+        '<div class="pd"><span class="pd-s">' + x.time + '</span><span class="pd-c"><b>' + x.d + '</b><b>' + x.m + '</b><b>' + x.y + '</b></span><span class="pd-s">' + x.dow + '</span></div>' +
+        '<p class="pp-lunar">(' + x.lunar + ')</p>' +
+        '<span class="slot pp-ill" data-ill="venue"><svg viewBox="0 0 200 110"><use href="#i-venue"/></svg></span>' +
+        '<p class="kicker small pp-k">Địa điểm</p><h4 class="pp-place">' + x.place + '</h4><p class="addr pp-addr">' + x.addr + '<span class="fam">' + x.fam + '</span></p>' +
+        '<div class="pp-btn"><a class="pill" target="_blank" rel="noopener" href="' + url + '"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>Chỉ đường</a>' +
+        '<button type="button" class="pill go-rsvp">Xác nhận tham dự</button></div></div>';
+    });
+    tabs.innerHTML = h; box.innerHTML = p;
+    var bs = [].slice.call(tabs.children), ps = [].slice.call(box.children);
+    function pick(id, focus) {
+      bs.forEach(function (b, i) {
+        var on = b.getAttribute('data-id') === id;
+        b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+        ps[i].classList.toggle('on', on); if (on && focus) b.focus();
+      });
+    }
+    bs.forEach(function (b, i) {
+      b.addEventListener('click', function () { pick(b.getAttribute('data-id')); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pick(bs[(i + 1) % bs.length].getAttribute('data-id'), true); } });
+    });
+    pick(C.partyOpen && $('pt-' + C.partyOpen) ? C.partyOpen : C.parties[0].id);
+    box.addEventListener('click', function (e) { if (e.target.closest('.go-rsvp')) document.querySelector('.rsvp').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  })();
 
-  var pl = '';
-  C.places.forEach(function (p) {
-    var url = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.map);
-    pl += '<div class="pl rv"><span class="slot" data-ill="venue"><svg viewBox="0 0 200 110"><use href="#i-venue"/></svg></span><h3>' + p.name + '</h3><p class="addr">' + p.addr + '</p><a class="pill" target="_blank" rel="noopener" href="' + url + '"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>Chỉ đường</a></div>';
-  });
-  $('placeList').innerHTML = pl;
+  /* Timeline */
+  (function () {
+    var I = {
+      gift: '<path d="M6 17h28v17H6zM4 11h32v6H4zM20 11v23M20 11c-3-7-11-7-10-2 .5 2 5 2 10 2zM20 11c3-7 11-7 10-2-.5 2-5 2-10 2z"/>',
+      car: '<path d="M5 27v-6l4-2 4-7h13l5 7 4 2v6h-4M13 27h13M5 27h2M13 19h16M20 12v7"/><circle cx="10" cy="28" r="3"/><circle cx="29" cy="28" r="3"/><path d="M20 8c-4-3-2-5 0-3 2-2 4 0 0 3z"/>',
+      home: '<path d="M5 19L20 7l15 12M9 17v17h22V17"/><path d="M20 30c-9-6-5-11 0-7 5-4 9 1 0 7z"/>',
+      glass: '<path d="M7 9l10-2 2 9a5 5 0 0 1-10 2zM15 21l3 11M13 33l9-2M33 9L23 7l-2 9a5 5 0 0 0 10 2zM25 21l-3 11M27 33l-9-2M20 1v3M14 2l1 2M26 2l-1 2"/>',
+      camera: '<path d="M5 13h7l3-4h10l3 4h7v19H5z"/><circle cx="20" cy="22" r="6"/>',
+      rings: '<circle cx="15" cy="24" r="9"/><circle cx="25" cy="24" r="9"/><path d="M15 15l-3-5 3-3 3 3z"/>'
+    }, T = C.timeline;
+    $('tlineSub').innerHTML = T.sub;
+    $('tlineList').innerHTML = T.items.map(function (x) {
+      return '<li class="ti rv"><span class="ti-ic"><svg viewBox="0 0 40 40" aria-hidden="true">' + (I[x.icon] || I.rings) + '</svg></span><div class="ti-b"><p class="ti-t"><i></i><b>' + x.t + '</b></p><p class="ti-x">' + x.text + '</p></div></li>';
+    }).join('');
+    if (T.photo) { $('tlineBg').style.backgroundImage = 'url(' + C.photoDir + T.photo + ')'; $('tlineSec').classList.add('has-photo'); }
+  })();
 
   $('swatches').innerHTML = C.swatches.map(function (c, i) { return '<button type="button" class="sw' + (i === 0 ? ' on' : '') + '" data-c="' + c + '" style="background:' + c + '" aria-label="Màu ' + (i + 1) + '"></button>'; }).join('');
   (function () {
