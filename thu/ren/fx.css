@@ -241,3 +241,4 @@ html.theme-trang{--ac:#8a765a;--ac2:#6f5d44;--ln:#c2b299;--ov1:rgba(60,51,41,.58
 body.lbx-open{overflow:hidden}
 @media(max-width:360px){.tline{margin-left:-62px;margin-right:-62px}.tline-in{padding-left:62px;padding-right:62px}.ptab{font-size:.92rem}.pd-c{margin:0 8px;padding:0 11px}.ti-ic{margin-right:10px}}
 @media(prefers-reduced-motion:reduce){.pp,.al-sl,.al-sl img{transition:none!important}.al-sl img,.ti-t i{transform:none}}
+@media(max-width:345px){.pp-title,.pp-place{font-size:1.8rem}.pp-btn .pill{letter-spacing:.07em;padding-left:10px;padding-right:10px}.tline-sub{font-size:1.02rem}}
