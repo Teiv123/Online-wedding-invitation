@@ -28,7 +28,7 @@
     i = (i + N) % N; var b = slides[i]; if (b.firstChild) return;
     var im = new Image(); im.alt = alt(i); im.decoding = 'async';
     im.onload = function () { if (im.naturalWidth > im.naturalHeight) b.classList.add('wide'); };
-    im.src = A[i]; b.appendChild(im);
+    im.src = ver(A[i], 'l'); b.appendChild(im);
   }
   var ths = [];
   if (N > 1) A.forEach(function (u, i) {
