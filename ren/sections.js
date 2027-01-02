@@ -1,8 +1,9 @@
-/* ===== ALBUM ẢNH: slide, ảnh nhỏ, thả tim, xem lớn (danh sách ảnh ở C.album trong ren.js) ===== */
+/* ===== ALBUM ẢNH: slide, ảnh nhỏ, thả tim, xem lớn (ảnh ở C.photos (dải và lưới phía trên) và C.album (phần chuyển ảnh) trong ren.js) ===== */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var A = (C.album || []).map(function (n) { return /^(\/|https?:)/.test(n) ? n : C.photoDir + n; }), N = A.length, sec = $('albumSec');
+  function full(n) { return /^(\/|https?:)/.test(n) ? n : C.photoDir + n; }
+  var A = (C.album || []).map(full), P = (C.photos || []).map(full), N = A.length, sec = $('albumSec');
   /* ảnh trong thư mục album/ có thêm bản nhỏ (-s) cho hàng ảnh nhỏ và bản nguyên khung (-l) khi xem lớn */
   function ver(u, v) { return u.indexOf('/album/') > -1 ? u.replace(/\.jpg$/, '-' + v + '.jpg') : u; }
   if (!N || !sec) return; sec.hidden = false;
@@ -12,11 +13,11 @@
 
   function photo(i) {
     var b = document.createElement('button'), im = new Image(); b.type = 'button'; b.className = 'al-ph'; b.setAttribute('aria-label', 'Xem lớn ảnh ' + (i + 1));
-    im.alt = alt(i); im.loading = 'lazy'; im.decoding = 'async'; im.src = A[i]; b.appendChild(im);
-    b.addEventListener('click', function () { openBox(i, b); }); return b;
+    im.alt = alt(i); im.loading = 'lazy'; im.decoding = 'async'; im.src = P[i]; b.appendChild(im);
+    b.addEventListener('click', function () { openBox(i, b, P); }); return b;
   }
-  if (N >= 6) { $('alStrip').hidden = false; [0, 1, 2].forEach(function (i) { $('alStrip').appendChild(photo(i)); }); }
-  if (N >= 9) { $('alGrid').hidden = false; [3, 4, 5, 6].forEach(function (i) { $('alGrid').appendChild(photo(i)); }); }
+  if (P.length >= 3) { $('alStrip').hidden = false; [0, 1, 2].forEach(function (i) { $('alStrip').appendChild(photo(i)); }); }
+  if (P.length >= 7) { $('alGrid').hidden = false; [3, 4, 5, 6].forEach(function (i) { $('alGrid').appendChild(photo(i)); }); }
 
   /* slide: chỉ tải ảnh đang xem và hai ảnh bên cạnh */
   var slides = A.map(function (u, i) {
@@ -82,10 +83,10 @@
   } else near();
 
   /* xem ảnh lớn */
-  var lb = $('lbx'), big = $('lbxImg'), at = 0, back = null; if (N === 1) lb.classList.add('one');
-  function show(i) { at = (i + N) % N; big.src = ver(A[at], 'l'); big.alt = alt(at); $('lbxCount').textContent = (at + 1) + ' / ' + N; }
-  function openBox(i, from) { back = from || null; show(i); lb.hidden = false; document.body.classList.add('lbx-open'); $('lbxClose').focus({ preventScroll: true }); }
-  function closeBox() { lb.hidden = true; document.body.classList.remove('lbx-open'); if (at !== cur) go(at); if (back && back.focus) back.focus({ preventScroll: true }); }
+  var lb = $('lbx'), big = $('lbxImg'), at = 0, back = null, L = A;   /* L: nhóm ảnh đang xem, ảnh phía trên hoặc phần chuyển ảnh */
+  function show(i) { at = (i + L.length) % L.length; big.src = ver(L[at], 'l'); big.alt = alt(at); $('lbxCount').textContent = (at + 1) + ' / ' + L.length; }
+  function openBox(i, from, list) { L = list || A; back = from || null; lb.classList.toggle('one', L.length === 1); show(i); lb.hidden = false; document.body.classList.add('lbx-open'); $('lbxClose').focus({ preventScroll: true }); }
+  function closeBox() { lb.hidden = true; document.body.classList.remove('lbx-open'); if (L === A && at !== cur) go(at); if (back && back.focus) back.focus({ preventScroll: true }); }
   $('lbxClose').addEventListener('click', closeBox);
   $('lbxPrev').addEventListener('click', function () { show(at - 1); });
   $('lbxNext').addEventListener('click', function () { show(at + 1); });

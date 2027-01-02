@@ -3,14 +3,15 @@ var C = {
   n1: 'Thu Thảo',
   n2: 'Đức Anh',
   date: '2027-01-16T16:30:00+07:00',          // dùng cho đếm ngược
-  dateBig: '16 · 01 · 2027',
+  dateBig: '16 · 01 · 2027',                    // ngày ở đầu thiệp
+  dateEnd: '17.01.2027',                        // ngày ở cuối thiệp, dưới tên
   intro: 'Gia đình chúng tôi trân trọng kính mời bạn tới dự bữa cơm thân mật mừng lễ Vu Quy của hai con chúng tôi. Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của gia đình.',
   quote: '“Trăm năm tình viễn, một đời yêu thương.”',
   /* ----- TIỆC HAI NHÀ: mỗi bên một tab. time: giờ tiệc, hai dòng cách nhau bằng <br>; map: từ khóa tìm trên Google Maps ----- */
   partyOpen: 'gai',     // tab mở sẵn: 'trai' hoặc 'gai'
   parties: [
     { id: 'trai', tab: 'Tiệc nhà trai', title: 'Khai tiệc sau lễ đón dâu',
-      time: 'Sau<br>10 giờ 30', d: '17', m: '01', y: '27', dow: 'Chủ Nhật', lunar: 'Tức ngày 10 tháng 12 năm Bính Ngọ',
+      time: '10 giờ 30', d: '17', m: '01', y: '27', dow: 'Chủ Nhật', lunar: 'Tức ngày 10 tháng 12 năm Bính Ngọ',
       place: 'Tư gia nhà trai', addr: 'SN 3 Ngõ 1 Đường ĐT510B<br>Xã Hoằng Thanh, tỉnh Thanh Hóa', fam: 'Ông Đỗ Đức Dũng<br>Bà Lương Thị Luyên', map: 'Xã Hoằng Thanh, Thanh Hóa' },
     { id: 'gai', tab: 'Tiệc nhà gái', title: 'Bữa cơm thân mật',
       time: '16 giờ 30', d: '16', m: '01', y: '27', dow: 'Thứ Bảy', lunar: 'Tức ngày 09 tháng 12 năm Bính Ngọ',
@@ -18,23 +19,22 @@ var C = {
   ],
   /* ----- TIMELINE: icon có sẵn: gift, car, home, glass, camera, rings ----- */
   timeline: {
-    sub: 'Lễ Vu Quy · Chủ Nhật, 17.01.2027<small>6 giờ 00 tại tư gia nhà gái<br>Tức ngày 10 tháng 12 năm Bính Ngọ</small>',
-    photo: 'couple.jpg',   // ảnh nền (để '' nếu không dùng)
+    sub: 'Lễ Vu Quy & Thành Hôn<br>Chủ Nhật, 17.01.2027<small>Tức ngày 10 tháng 12 năm Bính Ngọ</small>',
+    photo: 'album/timeline.jpg',   // ảnh nền (để '' nếu không dùng)
     items: [
-      { t: '6h05', text: 'Nhà trai đến nhà gái làm lễ\u00a0xin\u00a0dâu', icon: 'gift' },
-      { t: '7h35', text: 'Cô dâu theo chồng về\u00a0nhà\u00a0trai', icon: 'car' },
-      { t: '10h30', text: 'Đoàn đón dâu về đến\u00a0nhà\u00a0trai', icon: 'home' },
+      { t: '06:05', text: 'Lễ Ăn hỏi và Lễ\u00a0Vu\u00a0Quy', icon: 'gift' },
+      { t: '07:35', text: 'Đón dâu về tư\u00a0gia nhà\u00a0trai', icon: 'car' },
+      { t: '10:30', text: 'Lễ Thành Hôn', icon: 'rings' },
       { t: 'Sau đó', text: 'Khai tiệc', icon: 'glass' }
     ]
   },
-  /* ----- ẢNH: bỏ file vào thư mục /ren/img/ rồi thêm tên vào đây, cả hai mẫu cùng đổi.
-     Từ 6 ảnh: thêm dải 3 ảnh phía trên. Từ 9 ảnh: thêm lưới 4 ảnh ----- */
+  /* ----- ẢNH: bỏ file vào thư mục /ren/img/album/ rồi đổi tên ở đây, cả hai mẫu cùng đổi.
+     Mỗi ảnh có 3 file: TÊN.jpg (khung 4:5), TÊN-s.jpg (nhỏ), TÊN-l.jpg (nguyên ảnh, khi xem lớn) ----- */
   photoDir: '/ren/img/',
-  cover: ['couple.jpg'],                                  // ảnh khung vòm đầu thiệp
-  album: ['album/04486.jpg', 'couple-2.jpg', 'couple-3.jpg', 'album/04461.jpg', 'album/vows.jpg', 'album/04568.jpg', 'album/04755.jpg', 'couple.jpg', 'album/04463.jpg',
-    'album/05049.jpg', 'album/05377.jpg', 'album/05646.jpg', 'album/04892.jpg', 'album/05205.jpg', 'album/05386.jpg', 'album/05800.jpg', 'album/05092.jpg', 'album/05421.jpg', 'album/05731.jpg', 'album/05444.jpg', 'album/05135.jpg', 'album/05466.jpg', 'album/05560.jpg', 'album/05409.jpg', 'album/05816.jpg', 'album/05302.jpg', 'album/05181.jpg', 'album/05275.jpg', 'album/05232.jpg', 'album/05295.jpg', 'album/05282.jpg'],  // ảnh trong mục Our Memories
-  dressTitle: 'GỢI Ý DRESS CODE',
-  dressText: 'Chúng mình rất vui nếu bạn mặc tông màu kem, vàng champagne, xanh xám nhạt hoặc xanh navy.',
+  cover: ['album/cover.jpg'],                             // ảnh khung vòm đầu thiệp
+  photos: ['album/05049.jpg', 'album/04755.jpg', 'album/05377.jpg',                            // dải 3 ảnh
+    'album/04568.jpg', 'album/vows.jpg', 'album/05205.jpg', 'album/05731.jpg'],                // lưới 4 ảnh
+  album: ['album/05800.jpg', 'album/04486.jpg', 'album/05092.jpg', 'album/05646.jpg', 'album/05386.jpg'],  // phần "Chạm vào ảnh để xem lớn": 5 ảnh
   swatches: ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'],
   rsvpText: 'Bạn vui lòng xác nhận tham dự giúp gia đình trước ngày 10/01/2027 nhé.',
   thanks: 'Sự hiện diện của Quý vị là niềm vinh hạnh cho gia đình chúng tôi!',
@@ -62,10 +62,9 @@ var C = {
   var guest = (q.get('khach') || q.get('k') || '').trim();
 
   $('n1').textContent = C.n1; $('n2').textContent = C.n2;
-  $('dateBig').textContent = C.dateBig; $('dateSmall').textContent = C.dateBig;
+  $('dateBig').textContent = C.dateBig; $('dateSmall').textContent = C.dateEnd;
   $('introText').textContent = C.intro; $('quoteText').textContent = C.quote;
   $('rsvpText').textContent = C.rsvpText;
-  $('dressTitle').textContent = C.dressTitle; $('dressText').textContent = C.dressText;
   $('sign').textContent = C.n1 + ' & ' + C.n2; $('thanks').textContent = C.thanks;
   document.title = 'Thiệp cưới ' + C.n1 + ' & ' + C.n2;
   if (guest) {
