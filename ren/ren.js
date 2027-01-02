@@ -145,24 +145,81 @@ var C = {
       b.classList.add('on');
       dance.style.setProperty('--gown', b.dataset.c); dance.style.setProperty('--suit', b.dataset.c);
     });
-    /* video người thật (tùy chọn): đặt dress-1.mp4 … dress-5.mp4 (theo thứ tự màu) hoặc dress.mp4 vào thư mục img */
-    var base = document.body.getAttribute('data-img') || '', vid = $('dvid'), map = {}, def = null, cur = -1;
-    function probe(url, ok) { fetch(url, { method: 'HEAD' }).then(function (r) { if (r.ok && /video|octet/.test(r.headers.get('content-type') || 'video')) ok(url); }).catch(function () {}); }
-    var near = !('IntersectionObserver' in window);
-    function show(i) {
-      var u = map[i] || def; if (!near || !u || u === cur) return; cur = u;
-      vid.style.opacity = 0;
-      setTimeout(function () { vid.src = u; vid.load(); var p = vid.play(); if (p && p.catch) p.catch(function () {}); vid.style.opacity = 1; }, 220);
-    }
-    var sel = 0;
-    function probeAll() {
-    C.swatches.forEach(function (c, i) { probe(base + 'dress-' + (i + 1) + '.mp4', function (u) { map[i] = u; if (!def) def = u; dance.classList.add('vid'); if (Object.keys(map).length > 1) dance.classList.add('multi'); show(sel); }); });
-    probe(base + 'dress.mp4', function (u) { def = u; dance.classList.add('vid'); show(sel); });
-    }
-    if (near) probeAll();
-    else { var pre = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { pre.disconnect(); near = true; probeAll(); } }, { rootMargin: '900px 0px' }); pre.observe(dance); }
-    $('swatches').addEventListener('click', function (e) { var b = e.target.closest('.sw'); if (!b) return; sel = [].indexOf.call(b.parentNode.children, b); show(sel); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (!dance.classList.contains('vid') || !vid.src) return; if (x.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); }); }, { threshold: .2 }).observe(dance);
+    /* video người thật (tùy chọn): đặt dress-1.mp4 … dress-5.mp4 (theo thứ tự màu) hoặc dress.mp4 vào thư mục img,
+       kèm ảnh tĩnh cùng tên đuôi .jpg (khung hình đầu của video).
+       Video được vẽ sang <canvas> thay vì hiện trực tiếp: Safari, Zalo và Messenger trên iPhone làm lệch hình video
+       khi video có viền mờ. Máy không cho tự phát video (tiết kiệm pin, trình duyệt trong ứng dụng) thì vẫn có ảnh tĩnh. */
+    var base = document.body.getAttribute('data-img') || '', vid = $('dvid'), cv = $('dcv'), ctx = cv.getContext && cv.getContext('2d');
+    if (ctx) (function () {
+      var W = cv.width, H = cv.height, map = {}, def = null, stills = {}, sel = 0, job = 0, url = '', seen = false, raf = 0, last = 0, bad = 0, off = false;
+      var fade = ctx.createRadialGradient(0, 0, .58, 0, 0, 1);
+      fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+
+      /* vẽ một khung hình rồi làm mờ dần bốn góc */
+      function paint(src, w, h) {
+        var k = Math.max(W / w, H / h);
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(src, (W - w * k) / 2, (H - h * k) / 2, w * k, h * k);
+        ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = fade;
+        ctx.setTransform(W * Math.SQRT1_2, 0, 0, H * Math.SQRT1_2, W / 2, H / 2); ctx.fillRect(-1, -1, 2, 2);
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
+      }
+      function still(u, ok) {
+        if (stills[u]) return ok(stills[u]);
+        var im = new Image();
+        im.onload = function () { stills[u] = im; ok(im); }; im.onerror = function () { ok(null); };
+        im.src = u.replace(/\.mp4$/, '.jpg');
+      }
+      function loop(t) {
+        raf = 0; if (off || !seen || vid.paused) return;
+        raf = requestAnimationFrame(loop);
+        if (t - last < 30 || vid.readyState < 2 || !vid.videoWidth) return; last = t;
+        try {
+          paint(vid, vid.videoWidth, vid.videoHeight);
+          /* vài trình duyệt trong ứng dụng vẽ video ra khung trống: quay về ảnh tĩnh */
+          if (bad > -1) {
+            var c = ctx.getImageData(W / 2, H / 2, 1, 1).data;
+            if (c[3] && c[0] + c[1] + c[2]) bad = -1; else if (++bad > 15) stop(); else if (stills[url]) paint(stills[url], stills[url].naturalWidth, stills[url].naturalHeight);
+          }
+        } catch (e) { stop(); }
+      }
+      function stop() { off = true; vid.pause(); if (stills[url]) paint(stills[url], stills[url].naturalWidth, stills[url].naturalHeight); }
+      function play() {
+        if (off || !seen || !url || document.hidden) return;
+        var p; try { p = vid.play(); } catch (e) {}
+        if (p && p.catch) p.catch(function () {});
+      }
+      function show() {
+        var u = map[sel] || def; if (!u || u === url) return;
+        var n = ++job, first = !url; url = u; if (!first) cv.style.opacity = 0;
+        setTimeout(function () {
+          still(u, function (im) {
+            if (n !== job) return;
+            vid.pause(); if (im) paint(im, im.naturalWidth, im.naturalHeight); else ctx.clearRect(0, 0, W, H);
+            dance.classList.add('vid'); cv.style.opacity = 1;
+            if (!off) { vid.src = u; vid.load(); play(); }
+          });
+        }, first ? 0 : 200);
+      }
+      function probe(u, ok) { fetch(u, { method: 'HEAD' }).then(function (r) { if (r.ok && /video|octet/.test(r.headers.get('content-type') || 'video')) ok(u); }).catch(function () {}); }
+      function probeAll() {
+        C.swatches.forEach(function (c, i) { probe(base + 'dress-' + (i + 1) + '.mp4', function (u) { map[i] = u; if (!def) def = u; if (Object.keys(map).length > 1) dance.classList.add('multi'); if (i === sel) show(); else setTimeout(function () { if (!url) show(); still(u, function () {}); }, 1200); }); });
+        probe(base + 'dress.mp4', function (u) { def = u; show(); });
+      }
+
+      vid.muted = true;
+      vid.addEventListener('playing', function () { if (!raf) raf = requestAnimationFrame(loop); });
+      /* trình duyệt trong ứng dụng tự bật video toàn màn hình: thoát ra và chỉ dùng ảnh tĩnh */
+      vid.addEventListener('webkitbeginfullscreen', function () { try { vid.webkitExitFullscreen(); } catch (e) {} stop(); });
+      /* bị chặn tự phát hoặc bị ngắt: lần chạm kế tiếp, hoặc khi quay lại trang, sẽ phát tiếp */
+      ['touchend', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { if (vid.paused) play(); }, true); });
+      document.addEventListener('visibilitychange', function () { if (vid.paused) play(); });
+      $('swatches').addEventListener('click', function (e) { var b = e.target.closest('.sw'); if (!b) return; sel = [].indexOf.call(b.parentNode.children, b); show(); });
+
+      if (!('IntersectionObserver' in window)) { seen = true; probeAll(); return; }
+      var pre = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { pre.disconnect(); probeAll(); } }, { rootMargin: '900px 0px' }); pre.observe(dance);
+      new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) play(); else vid.pause(); }, { threshold: .2 }).observe(dance);
+    })();
     var a = $('bgm');
     a.addEventListener('pause', function () { dance.classList.add('still'); });
     a.addEventListener('play', function () { dance.classList.remove('still'); });

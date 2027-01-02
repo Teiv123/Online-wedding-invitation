@@ -238,7 +238,8 @@
   <section class="s dress">
     <h2 class="script big rv">Dress Code</h2>
     <div class="dance rv" id="dance" style="--gown:#f2e6d3;--suit:#f2e6d3" aria-hidden="true">
-      <video class="dvid" id="dvid" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <video class="dvid" id="dvid" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+      <canvas class="dcv" id="dcv" width="600" height="800"></canvas>
       <svg viewBox="0 0 320 340" class="dsvg">
         <defs>
           <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>

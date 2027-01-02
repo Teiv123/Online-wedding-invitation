@@ -260,4 +260,4 @@ html.lite #fxc,html.lite .frame-light{display:none}
  html.theme-trang.img-paper body{background:#f6f1e9!important}
 }
 @supports not (overflow:clip){html{overflow-x:hidden}}
-@supports not (aspect-ratio:1){.arch-in::before{content:"";display:block;padding-top:125%}.dvid{height:300px}}
+@supports not (aspect-ratio:1){.arch-in::before{content:"";display:block;padding-top:125%}}
