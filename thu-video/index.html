@@ -1,72 +1,60 @@
-<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="vi" class="img-paper img-side">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Trang thử video (bản 1)</title>
+<meta name="theme-color" content="#e6e2db">
+<title>Dress Code (trang thử)</title>
+<!-- Trang thử riêng: phần Dress Code bằng ảnh động, không có video. Xóa cả thư mục thu-video khi không cần nữa. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ren-trang/ren-trang.css?v=4">
 <style>
-*{box-sizing:border-box}body{margin:0;padding:6px;font:13px/1.35 -apple-system,Arial,sans-serif;color:#222;background:#f8f3eb}
-.top{display:flex;gap:6px;margin-bottom:6px}.top button{flex:1;height:44px;border:0;border-radius:10px;background:#2f4663;color:#fff;font-size:16px;font-weight:700}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.c{position:relative;aspect-ratio:3/4;background:#e5dccd;border-radius:6px;overflow:hidden}
-.c>b{position:absolute;z-index:5;left:4px;top:4px;min-width:30px;height:30px;border-radius:15px;background:#c0392b;color:#fff;font-size:20px;line-height:30px;text-align:center}
-.c video,.c canvas,.c img{display:block;width:100%;height:auto}
-/* 1: đúng như bản gốc */
-#v1{aspect-ratio:4/5;object-fit:cover;transition:opacity .25s ease;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 58%,transparent 100%)}
-/* 3: đúng như trang thiệp đang chạy */
-.c #v3{position:absolute;z-index:0;top:0;left:0;width:60px;height:80px;opacity:.01}.c #k3{position:relative;z-index:1}
-#log{margin:6px 0 0;font:700 12.5px/1.45 Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}#ua{font:11px/1.3 Menlo,monospace;word-break:break-all;margin-top:4px}
-</style></head><body>
-<div class="top"><button id="tap" type="button">Chạm để chạy</button><button id="mus" type="button">Bật nhạc</button></div>
-<div class="g">
-<div class="c"><b>1</b><video id="v1" muted loop playsinline preload="none"></video></div>
-<div class="c"><b>2</b><video id="v2" src="/ren-trang/img/dress-1.mp4?t=2" muted loop playsinline webkit-playsinline autoplay preload="auto"></video></div>
-<div class="c"><b>3</b><video id="v3" muted loop playsinline webkit-playsinline preload="none"></video><canvas id="k3" width="300" height="400"></canvas></div>
-<div class="c"><b>4</b><img id="i4" alt="" src="/thu-video/anh-dong.webp"></div>
-<div class="c"><b>5</b><img id="i5" alt="" src="/ren-trang/img/dress-1.mp4?t=5"></div>
-<div class="c"><b>6</b><canvas id="k6" width="270" height="360"></canvas></div>
-</div>
-<div id="log"></div><div id="ua"></div>
-<audio id="au" src="/nhac/thiep.mp3" preload="none" loop></audio>
+html{--img-paper:url(/ren-trang/img/paper.webp)}
+.dance.rv{transform:none;filter:none}
+.dimg{display:block;width:100%;height:auto;aspect-ratio:3/4;pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.dimg.dtop{position:absolute;top:0;left:0}
+</style>
+</head>
+<body>
+<div class="paper" aria-hidden="true"><img src="/ren-trang/img/paper.webp" alt=""></div>
+<div class="side side-l" aria-hidden="true"><img src="/ren-trang/img/frame-side.webp" alt=""></div><div class="side side-r" aria-hidden="true"><img src="/ren-trang/img/frame-side.webp" alt=""></div>
+<main class="letter">
+  <section class="s dress">
+    <h2 class="script big rv on">Dress Code</h2>
+    <div class="dance rv on vid multi" id="dance" aria-hidden="true">
+      <div class="dbox" id="dbox"></div>
+      <p class="dhint">Chọn một màu bên dưới, cặp đôi sẽ đổi trang phục</p>
+    </div>
+    <div class="swatches rv on" id="swatches"></div>
+  </section>
+</main>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, V = [], t0 = Date.now(), tapped = '', mus = '', img4 = 'đang tải', img5 = 'đang tải', six = 'đang tải';
-  function track(n) {
-    var v = $('v' + n), o = { n: n, v: v, auto: '-', tap: '-', fs: 0, pz: 0, first: null, diff: 0, blank: true, err: '' }, c = document.createElement('canvas'); c.width = 12; c.height = 16; o.x = c.getContext('2d');
-    v.muted = true; V.push(o);
-    v.addEventListener('webkitbeginfullscreen', function () { o.fs++; }); v.addEventListener('pause', function () { o.pz++; });
-    v.addEventListener('error', function () { o.err = ' LỖI' + (v.error ? v.error.code : ''); });
-    return o;
+  var box = document.getElementById('dbox'), sw = document.getElementById('swatches'), cur = -1;
+  function pic(src) { var im = new Image(); im.className = 'dimg'; im.alt = ''; im.src = src; return im; }
+  function show(i) {
+    if (i === cur) return; cur = i;
+    [].forEach.call(sw.children, function (b, n) { b.classList.toggle('on', n === i); });
+    var name = '/thu-video/dress-' + (i + 1), still = pic(name + '-tinh.webp');
+    still.onload = function () {
+      if (i !== cur) return;
+      box.innerHTML = ''; box.appendChild(still);
+      var mov = pic(name + '-dong.webp');
+      mov.onload = function () {
+        if (i !== cur) return;
+        mov.classList.add('dtop'); box.appendChild(mov);
+        setTimeout(function () { if (mov.parentNode === box) { mov.classList.remove('dtop'); if (still.parentNode === box) box.removeChild(still); } }, 300);
+      };
+    };
   }
-  function go(o, k) { o[k] = '...'; var p; try { p = o.v.play(); } catch (e) { o[k] = e.name; return; } if (p && p.then) p.then(function () { o[k] = 'OK'; }, function (e) { o[k] = e.name; }); else o[k] = 'không rõ'; }
-  var a = track(1), b = track(2), c = track(3);
-  /* 1: bản gốc: đặt src rồi load, play sau 0,22 giây */
-  a.v.style.opacity = 0; setTimeout(function () { a.v.src = '/ren-trang/img/dress-1.mp4?t=1'; a.v.load(); go(a, 'auto'); a.v.style.opacity = 1; }, 220);
-  /* 2: chỉ thuộc tính autoplay trong HTML, không gọi play */
-  b.auto = 'autoplay';
-  /* 3: video ẩn, vẽ sang canvas */
-  c.v.src = '/ren-trang/img/dress-1.mp4?t=3'; c.v.load(); go(c, 'auto');
-  var k3 = $('k3').getContext('2d'), im = new Image(); im.onload = function () { if (c.blank) k3.drawImage(im, 0, 0, 300, 400); }; im.src = '/ren-trang/img/dress-1.jpg';
-  (function f() { requestAnimationFrame(f); if (!c.blank && !c.v.paused && c.v.readyState > 1) k3.drawImage(c.v, 0, 0, 300, 400); })();
-  /* 4, 5 */
-  function st(i, set) { var e = $(i); function ok() { set('tải xong ' + e.naturalWidth + 'x' + e.naturalHeight); } if (e.complete && e.naturalWidth) ok(); e.addEventListener('load', ok); e.addEventListener('error', function () { set('KHÔNG MỞ ĐƯỢC'); }); }
-  st('i4', function (s) { img4 = s; }); st('i5', function (s) { img5 = s; });
-  /* 6: vẽ từng khung hình từ một ảnh ghép */
-  var k6 = $('k6').getContext('2d'), sp = new Image(), fr = 0; sp.onload = function () { six = 'tải xong'; setInterval(function () { k6.drawImage(sp, (fr % 6) * 270, (fr / 6 | 0) * 360, 270, 360, 0, 0, 270, 360); fr = (fr + 1) % 24; }, 250); }; sp.onerror = function () { six = 'KHÔNG MỞ ĐƯỢC'; }; sp.src = '/thu-video/khung-hinh.jpg';
-  $('tap').addEventListener('click', function () { tapped = ' | đã chạm'; V.forEach(function (o) { go(o, 'tap'); }); });
-  $('mus').addEventListener('click', function () { var p = $('au').play(); mus = ' | nhạc ...'; if (p && p.then) p.then(function () { mus = ' | nhạc bật'; }, function (e) { mus = ' | nhạc ' + e.name; }); });
-  $('ua').textContent = navigator.userAgent;
-  setInterval(function () {
-    var L = ['Bản thử 1 | ' + Math.round((Date.now() - t0) / 1000) + ' giây' + tapped + mus + ' | màn ' + innerWidth + 'x' + innerHeight + (document.hidden ? ' | ẨN' : '')];
-    V.forEach(function (o) {
-      var v = o.v, pic = 'chưa có';
-      if (v.readyState > 1) try {
-        o.x.clearRect(0, 0, 12, 16); o.x.drawImage(v, 0, 0, 12, 16); var d = o.x.getImageData(0, 0, 12, 16).data, s = 0, i, z = 0; for (i = 0; i < d.length; i++) z += i % 4 === 3 ? 0 : d[i];
-        if (z) { o.blank = false; if (!o.first) o.first = d; for (i = 0; i < d.length; i++) s += Math.abs(d[i] - o.first[i]); o.diff = Math.max(o.diff, s / 576); }
-        pic = !z ? 'TRỐNG' : o.diff > 3 ? 'ĐỔI' : 'đứng';
-      } catch (e) { pic = e.name; }
-      L.push(o.n + ': ' + (v.paused ? 'DỪNG' : 'chạy') + ' t=' + v.currentTime.toFixed(1) + ' rs=' + v.readyState + ' hình ' + pic + ' | tự: ' + o.auto + ' | chạm: ' + o.tap + (o.fs ? ' | TOÀN MÀN HÌNH ' + o.fs : '') + (o.pz ? ' | ngắt ' + o.pz : '') + o.err);
-    });
-    L.push('4: ' + img4 + ' | 5: ' + img5 + ' | 6: ' + six); $('log').textContent = L.join('\n');
-  }, 500);
+  ['#f2e6d3', '#e3cf9f', '#7f95ad', '#2f4663'].forEach(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.background = c; b.setAttribute('aria-label', 'Màu ' + (i + 1));
+    b.onclick = function () { show(i); }; sw.appendChild(b);
+  });
+  show(0);
 })();
-</script></body></html>
+</script>
+</body>
+</html>
