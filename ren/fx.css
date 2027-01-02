@@ -255,8 +255,8 @@ html.lite .rv,html.lite .pp,html.lite .al-sl{animation-play-state:running!import
 html.lite #fxc,html.lite .frame-light{display:none}
 @media(max-width:600px){
  .rv{filter:none}
- html.img-paper body{background:#f8e4e3}
- html.theme-trang.img-paper body{background:#f6f1e9}
+ html.img-paper body{background:#f8e4e3!important}
+ html.theme-trang.img-paper body{background:#f6f1e9!important}
 }
 @supports not (overflow:clip){html{overflow-x:hidden}}
 @supports not (aspect-ratio:1){.arch-in::before{content:"";display:block;padding-top:125%}.dvid{height:300px}}
